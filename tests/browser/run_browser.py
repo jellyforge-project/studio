@@ -52,6 +52,34 @@ class BrowserTests(unittest.TestCase):
         self.page.wait_for_function('(text) => typeof renderedSourceRC !== "undefined" && renderedSourceRC === text', arg=text)
         expect(self.page.locator('#preview .sheet:not(.toc-sheet)').first).to_be_visible()
 
+    def test_accessibility_landmarks_and_names(self):
+        expect(self.page.get_by_role('main')).to_have_count(1)
+        expect(self.page.get_by_role('complementary', name='Document editor and settings')).to_have_count(1)
+        expect(self.page.get_by_role('region', name='Print preview')).to_have_count(1)
+        expect(self.page.get_by_role('textbox', name='Document editor (Markdown)')).to_be_visible()
+        expect(self.page.get_by_role('slider', name='Editor width')).to_be_visible()
+
+    def test_accessibility_keyboard_dialog(self):
+        trigger = self.page.locator('#sample')
+        trigger.focus()
+        self.page.keyboard.press('Enter')
+        dialog = self.page.get_by_role('dialog', name='Explore sample documents')
+        expect(dialog).to_be_visible()
+        self.assertTrue(dialog.evaluate('(d) => d.contains(document.activeElement)'))
+        self.page.keyboard.press('Escape')
+        expect(dialog).not_to_be_visible()
+        expect(trigger).to_be_focused()
+
+    def test_accessibility_focus_indicator(self):
+        self.page.keyboard.press('Tab')
+        self.page.locator('#source').focus()
+        self.assertTrue(self.page.locator('#source').evaluate("e => getComputedStyle(e).outlineStyle === 'solid' && parseFloat(getComputedStyle(e).outlineWidth) >= 3"))
+
+    def test_accessibility_reduced_motion(self):
+        self.page.emulate_media(reduced_motion='reduce')
+        result = self.page.locator('#sample').evaluate("e => { e.style.transitionDuration='2s'; e.style.animationDuration='2s'; return [getComputedStyle(e).transitionDuration,getComputedStyle(e).animationDuration]; }")
+        self.assertTrue(all(float(v.rstrip('s')) <= 0.001 for v in result), result)
+
     def test_security_markdown_inert_and_no_network(self):
         self.fill('# Security sample\n\n<script>window.jfProbe=1</script>\n\n<img src="https://example.invalid/raw.png" onerror="window.jfProbe=2">\n\n![Remote](https://example.invalid/remote.png)\n\n![SVG](data:image/svg+xml;base64,PHN2Zz4=)\n\n[Unsafe](javascript:alert%281%29)\n\n[Safe](https://example.invalid/reading)')
         preview = self.page.locator('#preview')

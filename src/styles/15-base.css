@@ -6,3 +6,14 @@
 #visualDialogRC .scope-switchRC button:disabled{opacity:.42;cursor:not-allowed}
 #visualDialogRC .scope-noteRC{font-size:12px;color:#65596f;margin:4px 0 8px}
 #visualDialogRC #visualScopeRC[hidden]{display:none!important}
+
+/* Keyboard focus and motion preferences; screen only. */
+@media screen {
+ :is(button,input,select,textarea,summary,a[href],[tabindex]):focus-visible {outline:3px solid #59417e !important;outline-offset:2px;}
+}
+@media screen and (prefers-reduced-motion: reduce) {
+ *,*::before,*::after {animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+@media screen and (forced-colors: active) {
+ :is(button,input,select,textarea,summary,a[href],[tabindex]):focus-visible {outline-color:Highlight !important;}
+}
