@@ -23,13 +23,18 @@ class BrowserTests(unittest.TestCase):
     def setUp(self):
         self.context = self.browser.new_context(viewport={'width': 1440, 'height': 1000}, accept_downloads=True)
         self.addCleanup(self.context.close)
-        self.context.route('http://**/*', lambda route: route.abort())
-        self.context.route('https://**/*', lambda route: route.abort())
+        self.network_attempts = []
+        def block_external(route):
+            self.network_attempts.append(route.request.url)
+            route.abort()
+        self.context.route('http://**/*', block_external)
+        self.context.route('https://**/*', block_external)
         self.page = self.context.new_page()
         self.page.set_default_timeout(6000)
         self.errors = []
         self.page.on('pageerror', lambda err: self.errors.append(str(err)))
-        self.page.on('dialog', lambda dialog: dialog.accept())
+        self._accept_dialog = lambda dialog: dialog.accept()
+        self.page.on('dialog', self._accept_dialog)
         self.open_app()
 
     def open_app(self):
@@ -46,6 +51,47 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('#source').fill(text)
         self.page.wait_for_function('(text) => typeof renderedSourceRC !== "undefined" && renderedSourceRC === text', arg=text)
         expect(self.page.locator('#preview .sheet:not(.toc-sheet)').first).to_be_visible()
+
+    def test_security_markdown_inert_and_no_network(self):
+        self.fill('# Security sample\n\n<script>window.jfProbe=1</script>\n\n<img src="https://example.invalid/raw.png" onerror="window.jfProbe=2">\n\n![Remote](https://example.invalid/remote.png)\n\n![SVG](data:image/svg+xml;base64,PHN2Zz4=)\n\n[Unsafe](javascript:alert%281%29)\n\n[Safe](https://example.invalid/reading)')
+        preview = self.page.locator('#preview')
+        expect(preview.locator('script, img, [onerror]')).to_have_count(0)
+        expect(preview.locator('a[href^="javascript:"]')).to_have_count(0)
+        safe = preview.locator('a[href="https://example.invalid/reading"]')
+        expect(safe).to_have_count(1)
+        expect(safe).to_have_attribute('rel', 'noopener noreferrer')
+        self.assertIsNone(self.page.evaluate('window.jfProbe'))
+        self.assertEqual(self.network_attempts, [])
+
+    def test_security_html_import_inert(self):
+        text = '<h1>Safe heading</h1><script>window.jfProbe=1</script><iframe src="https://example.invalid/frame"></iframe><img src="https://example.invalid/image" onerror="window.jfProbe=2" alt="Remote diagram"><a href="javascript:alert(1)">Unsafe link</a><p>Keep this paragraph.</p>'
+        self.page.locator('#file').set_input_files({'name':'security.html','mimeType':'text/html','buffer':text.encode()})
+        expect(self.page.locator('#importText43')).to_have_value(__import__('re').compile('Safe heading'))
+        converted = self.page.locator('#importText43').input_value()
+        for forbidden in ['window.jfProbe', 'javascript:', 'https://example.invalid']:
+            self.assertNotIn(forbidden, converted)
+        self.page.locator('#replaceDoc43').click()
+        expect(self.page.locator('#preview')).to_contain_text('Keep this paragraph.')
+        expect(self.page.locator('#preview img, #preview iframe, #preview script')).to_have_count(0)
+        self.assertIsNone(self.page.evaluate('window.jfProbe'))
+        self.assertEqual(self.network_attempts, [])
+
+    def test_privacy_pdf_cancel_no_network(self):
+        self.fill('# Existing notes\n\nKeep me.')
+        before = self.page.locator('#source').input_value()
+        self.page.remove_listener('dialog', self._accept_dialog)
+        self.page.on('dialog', lambda dialog: dialog.dismiss())
+        self.page.locator('#file').set_input_files({'name':'cancel.pdf','mimeType':'application/pdf','buffer':b'%PDF-1.4\n'})
+        expect(self.page.locator('#importStatus43')).to_contain_text('PDF conversion cancelled')
+        expect(self.page.locator('#source')).to_have_value(before)
+        self.assertEqual(self.network_attempts, [])
+
+    def test_privacy_core_sample_no_network(self):
+        self.fill((ROOT/'tests/06-stem-challenge.md').read_text(encoding='utf-8'))
+        expect(self.page.locator('#preview .katex').first).to_be_visible()
+        with self.page.expect_download():
+            self.page.locator('#exportProject').click()
+        self.assertEqual(self.network_attempts, [])
 
     def test_welcome_and_sample(self):
         expect(self.page.locator('.welcome45')).to_be_visible()
