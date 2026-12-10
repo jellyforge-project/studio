@@ -157,6 +157,48 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('#undoReplace422').click()
         expect(self.page.locator('#source')).to_have_value('# Heading\n\nalpha alpha beta.\n')
 
+    def test_portable_project_settings_roundtrip(self):
+        text = '# Portable settings\n\nPreserve this document.\n'
+        self.fill(text)
+        self.page.locator('#size').evaluate('(el) => {el.value="12"; el.dispatchEvent(new Event("input", {bubbles:true}));}')
+        with self.page.expect_download() as result:
+            self.page.locator('#exportProject').click()
+        data = result.value.path().read_bytes()
+        project = json.loads(data)
+        self.assertEqual(project['settings']['size'], '12')
+        self.page.locator('#size').evaluate('(el) => {el.value="10"; el.dispatchEvent(new Event("input", {bubbles:true}));}')
+        self.page.locator('#file').set_input_files({'name':'portable.studio.json','mimeType':'application/json','buffer':data})
+        expect(self.page.locator('#importText43')).to_have_value(text)
+        self.page.locator('#replaceDoc43').click()
+        expect(self.page.locator('#source')).to_have_value(text)
+        expect(self.page.locator('#size')).to_have_value('12')
+        expect(self.page.locator('#preview')).to_contain_text('Preserve this document.')
+
+    def test_snapshot_includes_only_referenced_images(self):
+        text = '# Image snapshot\n\n![Diagram](studio://image/imkeep)\n'
+        self.fill(text)
+        result = self.page.evaluate("""() => {
+          const image = 'data:image/png;base64,iVBORw0KGgo=';
+          imageStore.imkeep = {id:'imkeep',data:image};
+          imageStore.imunused = {id:'imunused',data:image};
+          const snapshot = snapshot42();
+          return {markdown:snapshot.markdown, ids:snapshot.images.map(r=>r.id), version:snapshot.version};
+        }""")
+        self.assertEqual(result, {'markdown':text,'ids':['imkeep'],'version':2})
+
+    @unittest.skipIf(ARGS.inline, 'Inline document has no usable storage origin')
+    def test_delete_recovery_copy(self):
+        self.fill('# Delete sentinel\n\nA disposable recovery copy.\n')
+        expect(self.page.locator('#saveStatus42')).to_contain_text('Saved locally', timeout=15000)
+        self.page.locator('#recent42').click()
+        card = self.page.locator('#recentList42 .recent-item42').filter(has_text='Delete_sentinel')
+        expect(card).to_have_count(1)
+        card.get_by_role('button', name='Delete').click()
+        expect(card).to_have_count(0)
+        self.page.reload()
+        self.page.locator('#recent42').click()
+        expect(self.page.locator('#recentList42')).to_contain_text('No local drafts yet.')
+
     @unittest.skipIf(ARGS.inline, 'Inline document has no usable storage origin')
     def test_recovery_after_reload(self):
         text = '# Recovery sentinel\n\nThis draft should survive a reload.\n'
