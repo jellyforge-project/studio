@@ -1,0 +1,6 @@
+PRIVATE REVIEW INVENTORY — not a completed compliance audit
+Marked v17.0.5 — MIT; embedded upstream notice retained.
+KaTeX — MIT; exact version and component notices to verify; embedded notices retained.
+Latin Modern Math — GUST Font License; embedded font and notices retained unchanged from RC2.2.
+PDF.js 4.10.38 — Apache-2.0; optional remote download, not bundled as a separate dependency. Verify upstream distribution/notice requirements.
+Review exact versions, source provenance and full applicable notices before public distribution. No third-party code or fonts are relicensed by JellyForge.
