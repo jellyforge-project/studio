@@ -1,0 +1,20 @@
+
+@media screen {
+#studioTop .workspace-bar{display:flex;flex-flow:row nowrap;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;overflow-x:auto;}
+#studioTop .view-group422,#studioTop .nav42{display:flex;flex-flow:row nowrap;align-items:center;gap:8px;min-width:max-content;max-width:none;margin:0;padding:0;background:transparent;border:0;flex:0 0 auto;}
+#studioTop .workspace-bar label{display:inline-flex;align-items:center;gap:5px;margin:0;white-space:nowrap;}
+#studioTop .workspace-bar button{white-space:nowrap;}
+#studioTop .workspace-bar svg{width:18px;height:18px;flex:none;vertical-align:middle;}
+#studioTop .workspace-modes button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 9px;}
+#studioTop .workspace-modes svg{display:none;}
+#studioTop #find42{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#eee8f5;color:#51415f;padding:8px 10px;}
+#studioTop #page42{width:58px;min-width:0;margin:0;padding:6px;}
+#studioTop #go42{padding:7px 9px;}
+#studioTop #stats42{white-space:nowrap;font-size:11px;}
+#studioTop .width-control input{width:75px;}
+@media(max-width:1420px){#studioTop #stats42{display:none;} }
+@media(max-width:1180px){#studioTop .find-text424{display:none;}#studioTop .workspace-bar{gap:8px;padding:7px 12px;}#studioTop .width-control input{width:55px;} }
+@media(max-width:980px){#studioTop .workspace-modes svg{display:inline-block;}#studioTop .mode-text424,#studioTop .control-text424{display:none;}#studioTop .workspace-modes button{padding:7px;}#studioTop .width-control{display:none;} }
+@media(max-width:610px){#studioTop .workspace-bar{gap:6px;padding:6px 8px;}#studioTop .view-group422,#studioTop .nav42{gap:4px;}#studioTop .workspace-modes{gap:1px;padding:2px;}#studioTop .workspace-modes button{padding:5px;}#studioTop .workspace-bar select{padding:4px;font-size:11px;max-width:78px;}#studioTop #page42{width:43px;}#studioTop #find42,#studioTop #go42{padding:6px;}#studioTop .page-text424{display:none;} }
+}
+@media print{#studioTop{display:none!important;}}

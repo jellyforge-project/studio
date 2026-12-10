@@ -1,0 +1,8 @@
+
+#visualDialogRC .scope-switchRC{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;background:#f1edf5;border:1px solid #ded6e7;border-radius:10px;margin:5px 0 3px}
+#visualDialogRC .scope-switchRC button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;white-space:normal;text-align:center;border:1px solid transparent;border-radius:7px;padding:9px 6px;background:transparent;color:#51415f;font-size:13px;line-height:1.3;box-shadow:none}
+#visualDialogRC .scope-switchRC button[aria-pressed=true]{background:#72559a;color:white;border-color:#59417e}
+#visualDialogRC .scope-switchRC button small{font-size:11px;font-weight:400;color:inherit;opacity:.9}
+#visualDialogRC .scope-switchRC button:disabled{opacity:.42;cursor:not-allowed}
+#visualDialogRC .scope-noteRC{font-size:12px;color:#65596f;margin:4px 0 8px}
+#visualDialogRC #visualScopeRC[hidden]{display:none!important}

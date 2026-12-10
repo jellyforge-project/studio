@@ -1,0 +1,18 @@
+
+@media screen {
+#findDialog42{position:fixed;inset:0;margin:auto;width:min(500px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);height:fit-content;box-sizing:border-box;border:1px solid #ded5e9;border-radius:16px;padding:0;overflow:auto;background:#fff;box-shadow:0 16px 60px #24123b44;}
+#findDialog42::backdrop{background:rgba(38,28,56,.38);}
+#findDialog42 .guide-head{padding:12px 16px;}
+#findDialog42 .guide-body{display:grid;gap:10px;padding:14px 16px 16px;}
+#findDialog42 .guide-body label{margin:0;}
+#findDialog42 input[type=text]{margin:4px 0 0;box-sizing:border-box;}
+#findDialog42 .find-options422{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;}
+#findDialog42 .find-actions422{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+#findDialog42 .secondary422{grid-template-columns:repeat(2,minmax(0,1fr));}
+#findDialog42 .find-actions422 button{margin:0;padding:8px 5px;font-size:12px;border-radius:7px;min-width:0;}
+#findDialog42 #all42{background:#72559a;color:white;}
+#findDialog42 .find-context422{background:#f5f1f9;border-radius:6px;padding:8px;font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap;}
+#findDialog42 .find-context422:empty{display:none;}
+#findDialog42 .note{margin:0;font-size:11px;}
+@media(max-width:400px){#findDialog42 .find-actions422{grid-template-columns:repeat(2,minmax(0,1fr));}}
+}

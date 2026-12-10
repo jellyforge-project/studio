@@ -1,0 +1,31 @@
+# Studio architecture — RC4 foundation 1
+
+This is a lossless extraction of RC3.2, not a rewrite. Script execution order, global bindings, embedded dependencies, markup, styles and application bytes are unchanged. The displayed app version intentionally remains RC3.2.
+
+## Source map
+
+- `src/studio.template.html`: markup and ordered inline block placeholders.
+- `src/vendor/marked.js`, `katex.js`: existing bundled libraries; upstream notices retained. Do not edit during application refactors.
+- `src/app/core.js`: state and DOM bindings; Markdown preprocessing (`prepareSource`), source mapping (`sourceBlocks`, `renderWithSource`), pagination (`paginate`, `schedulePagination`), render orchestration (`render`), settings, image storage, project import/export, outline, search and local recovery (`saveDraft42`, `recentList42`). These subsystems still share globals.
+- `src/app/importers.js`: import review and HTML, DOCX and optional PDF conversion; layout diagnostics.
+- `src/app/welcome.js`: header, samples, welcome and about dialog.
+- `src/app/toolbar.js`, `visual-toolbar.js`, `visual-edit.js`, `visual-scope.js`, `font-ready.js`: interface enhancements, editing and font readiness.
+- `src/styles/`: original inline CSS blocks, in original order; embedded font data remains inline.
+- `docs/studio.html`: generated standalone distribution; no runtime build tool required.
+- `docs/JellyForge-offline.zip`: offline distribution with current draft notices.
+
+## Document flow
+
+Markdown editor → source normalization and mapping → Markdown and math rendering → measured DOM pagination → preview and print. Settings changes can trigger re-rendering or pagination. Local image records and recovery drafts use IndexedDB; settings and preferences may use localStorage. Optional PDF import loads a remote dependency after permission. No storage schema changes in this milestone.
+
+## Development
+
+Python 3.10+ and Node.js 22 recommended. From repository root:
+
+```
+python scripts/studio_build.py build
+python scripts/studio_build.py check
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Edit `src/` rather than the generated HTML. Build regenerates the HTML and refreshes the offline ZIP's HTML entry. Other archive notices are unchanged. Never run extract over an existing source tree. The tests check reconstruction, JavaScript syntax, archive parity and fixture presence; they are not browser regression tests. Next: browser behavior tests before splitting core into smaller modules. Keep repository private until licensing and clearance complete.

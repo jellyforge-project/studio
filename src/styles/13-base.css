@@ -1,0 +1,8 @@
+
+#visualToggleRC{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:#eee8f5;color:#51415f;padding:7px 10px;border:1px solid transparent;border-radius:7px;font-size:12px;flex:none}
+#visualToggleRC[aria-pressed=true]{background:#72559a;color:white;border-color:#59417e}
+#visualToggleRC svg{width:16px;height:16px;flex:none}
+#visualHintRC{display:none;margin:0;padding:7px 12px;background:#eee6f8;color:#49365f;font-size:12px;text-align:center;line-height:1.4;border-bottom:1px solid #d8cbe7}
+body.visualRC #visualHintRC{display:block}
+@media(max-width:1200px){#visualToggleRC .visualTextRC{display:none}#visualToggleRC{padding:7px}}
+@media print{#visualHintRC,#visualToggleRC{display:none!important}}
