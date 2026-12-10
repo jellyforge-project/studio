@@ -73,6 +73,49 @@ class BrowserTests(unittest.TestCase):
         expect(pages.nth(1)).to_contain_text('Second sentinel.')
         expect(pages.nth(0)).not_to_contain_text('Second sentinel.')
 
+    def test_automatic_pagination_preserves_paragraphs(self):
+        paragraphs = [f'Paragraph {i:03d}: ' + ('A measured line of ordinary text. ' * 8) for i in range(40)]
+        self.fill('# Long document\n\n' + '\n\n'.join(paragraphs))
+        pages = self.page.locator('#preview .sheet:not(.toc-sheet)')
+        self.assertGreater(pages.count(), 1)
+        actual = pages.locator('.sheet-body > p').all_text_contents()
+        self.assertEqual([p.strip() for p in actual], [p.strip() for p in paragraphs])
+        expect(pages.locator('.sheet-body').first).to_be_visible()
+        expect(self.page.locator('#preview .overflow-page')).to_have_count(0)
+
+    def test_long_table_preserves_rows_and_headers(self):
+        rows = [f'| Row {i:03d} | Value {i} |' for i in range(90)]
+        self.fill('# Table\n\n| Item | Value |\n| --- | --- |\n' + '\n'.join(rows))
+        tables = self.page.locator('#preview .sheet-body > table')
+        self.assertGreater(tables.count(), 1)
+        self.assertEqual(tables.locator('tbody tr td:first-child').all_text_contents(), [f'Row {i:03d}' for i in range(90)])
+        for table in tables.all():
+            expect(table.locator('thead th').first).to_have_text('Item')
+        expect(self.page.locator('#preview .overflow-page')).to_have_count(0)
+
+    def test_contents_targets_and_page_numbers(self):
+        self.fill('# Lesson 1: First\n\nFirst body.\n\n{{pagebreak}}\n\n# Lesson 2: Second\n\nSecond body.')
+        self.page.locator('#tocEnabled').evaluate('(el) => {el.checked=true; el.dispatchEvent(new Event("change", {bubbles:true}));}')
+        self.page.locator('#tocReturn').evaluate('(el) => {el.checked=true; el.dispatchEvent(new Event("change", {bubbles:true}));}')
+        links = self.page.locator('#preview .toc-entry')
+        expect(links).to_have_count(2)
+        for link in links.all():
+            href = link.get_attribute('href')
+            target = self.page.locator('#preview ' + href)
+            expect(target).to_have_count(1)
+            page_number = target.evaluate('(el) => Array.from(document.querySelectorAll("#preview .sheet")).indexOf(el.closest(".sheet"))+1')
+            expect(link.locator('.toc-number')).to_have_text(str(page_number))
+        expect(self.page.locator('#preview .toc-return')).to_have_count(2)
+        expect(self.page.locator('#preview #studio-toc-home')).to_have_count(1)
+
+    def test_oversized_block_flagged_without_content_loss(self):
+        text = '\n'.join(f'Code line {i:03d}' for i in range(120))
+        self.fill('# Oversize\n\n```text\n' + text + '\n```')
+        block = self.page.locator('#preview .sheet-body pre')
+        expect(block).to_have_count(1)
+        self.assertEqual(block.inner_text().strip(), text)
+        expect(self.page.locator('#preview .overflow-page pre')).to_have_count(1)
+
     def test_markdown_import_and_export(self):
         text = '# Import test\n\nA portable document.\n'
         self.page.locator('#file').set_input_files({'name':'smoke.md','mimeType':'text/markdown','buffer':text.encode()})

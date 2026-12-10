@@ -14,7 +14,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(builder.build(), builder.TARGET.read_bytes())
     def test_inline_scripts_parse(self):
         scripts = sorted((ROOT/'src').rglob('*.js'))
-        self.assertEqual(len(scripts),13)
+        self.assertEqual(len(scripts),14)
         for script in scripts:
             with self.subTest(script=script.name):
                 subprocess.run(['node','--check',str(script)],check=True,capture_output=True)
