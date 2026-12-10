@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / 'docs/studio.html'
 parser = argparse.ArgumentParser()
 parser.add_argument('--inline', action='store_true', help='Restricted environment: skip origin-dependent tests explicitly')
-parser.add_argument('--executable', help='Optional installed Chromium executable')
+parser.add_argument('--browser', choices=('chromium', 'firefox', 'webkit'), default='chromium', help='Browser engine to test')
+parser.add_argument('--executable', help='Optional installed executable for the selected engine')
 ARGS = parser.parse_args()
 
 class BrowserTests(unittest.TestCase):
@@ -17,7 +18,7 @@ class BrowserTests(unittest.TestCase):
     def setUpClass(cls):
         cls.pw = sync_playwright().start()
         cls.addClassCleanup(cls.pw.stop)
-        cls.browser = cls.pw.chromium.launch(executable_path=ARGS.executable)
+        cls.browser = getattr(cls.pw, ARGS.browser).launch(executable_path=ARGS.executable)
         cls.addClassCleanup(cls.browser.close)
 
     def setUp(self):
