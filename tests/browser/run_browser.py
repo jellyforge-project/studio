@@ -1,0 +1,131 @@
+"""Functional smoke tests for Studio; no production data or external network."""
+import argparse
+import json
+import unittest
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[2]
+APP = ROOT / 'docs/studio.html'
+parser = argparse.ArgumentParser()
+parser.add_argument('--inline', action='store_true', help='Restricted environment: skip origin-dependent tests explicitly')
+parser.add_argument('--executable', help='Optional installed Chromium executable')
+ARGS = parser.parse_args()
+
+class BrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pw = sync_playwright().start()
+        cls.addClassCleanup(cls.pw.stop)
+        cls.browser = cls.pw.chromium.launch(executable_path=ARGS.executable)
+        cls.addClassCleanup(cls.browser.close)
+
+    def setUp(self):
+        self.context = self.browser.new_context(viewport={'width': 1440, 'height': 1000}, accept_downloads=True)
+        self.addCleanup(self.context.close)
+        self.context.route('http://**/*', lambda route: route.abort())
+        self.context.route('https://**/*', lambda route: route.abort())
+        self.page = self.context.new_page()
+        self.page.set_default_timeout(6000)
+        self.errors = []
+        self.page.on('pageerror', lambda err: self.errors.append(str(err)))
+        self.page.on('dialog', lambda dialog: dialog.accept())
+        self.open_app()
+
+    def open_app(self):
+        if ARGS.inline:
+            self.page.set_content(APP.read_text(encoding='utf-8'))
+        else:
+            self.page.goto(APP.as_uri())
+        expect(self.page.locator('#source')).to_be_visible()
+
+    def tearDown(self):
+        self.assertEqual(self.errors, [], 'Uncaught browser errors')
+
+    def fill(self, text):
+        self.page.locator('#source').fill(text)
+        self.page.wait_for_function('(text) => typeof renderedSourceRC !== "undefined" && renderedSourceRC === text', arg=text)
+        expect(self.page.locator('#preview .sheet:not(.toc-sheet)').first).to_be_visible()
+
+    def test_welcome_and_sample(self):
+        expect(self.page.locator('.welcome45')).to_be_visible()
+        self.page.locator('#sample').click()
+        expect(self.page.locator('#samples45')).to_be_visible()
+        self.page.locator('#samples45 .sample-grid45 button').first.click()
+        expect(self.page.locator('#preview .sheet:not(.toc-sheet)').first).to_be_visible()
+        expect(self.page.locator('.welcome45')).to_be_hidden()
+        self.assertTrue(self.page.locator('#source').input_value().strip())
+
+    def test_stem_rendering(self):
+        self.fill((ROOT/'tests/06-stem-challenge.md').read_text(encoding='utf-8'))
+        preview = self.page.locator('#preview')
+        expect(preview.locator('.katex').first).to_be_visible()
+        expect(preview.locator('table')).to_have_count(1)
+        expect(preview.locator('.callout')).to_have_count(2)
+        expect(preview.locator('.katex-error')).to_have_count(0)
+        expect(preview).to_contain_text('Common Mistake')
+
+    def test_manual_page_break(self):
+        self.fill('# Lesson 1: First\n\nFirst sentinel.\n\n{{pagebreak}}\n\nSecond sentinel.\n')
+        pages = self.page.locator('#preview .sheet:not(.toc-sheet)')
+        expect(pages).to_have_count(2)
+        expect(pages.nth(0)).to_contain_text('First sentinel.')
+        expect(pages.nth(1)).to_contain_text('Second sentinel.')
+        expect(pages.nth(0)).not_to_contain_text('Second sentinel.')
+
+    def test_markdown_import_and_export(self):
+        text = '# Import test\n\nA portable document.\n'
+        self.page.locator('#file').set_input_files({'name':'smoke.md','mimeType':'text/markdown','buffer':text.encode()})
+        expect(self.page.locator('#importText43')).to_have_value(text)
+        expect(self.page.locator('#source')).to_have_value('')
+        self.page.locator('#replaceDoc43').click()
+        expect(self.page.locator('#source')).to_have_value(text)
+        expect(self.page.locator('#preview')).to_contain_text('A portable document.')
+        with self.page.expect_download() as result:
+            self.page.locator('#saveMarkdown').click()
+        self.assertEqual(result.value.path().read_text(encoding='utf-8'), text)
+        with self.page.expect_download() as result:
+            self.page.locator('#exportProject').click()
+        project = json.loads(result.value.path().read_text(encoding='utf-8'))
+        self.assertEqual(project['markdown'], text)
+        self.assertEqual(project['type'], 'markdown-print-studio-project')
+
+    def test_visual_edit_and_undo(self):
+        text = '# Heading\n\nOriginal paragraph.\n\nKeep this paragraph.\n'
+        self.fill(text)
+        self.page.locator('#visualToggleRC').click()
+        self.page.locator('#preview .sheet-body p').filter(has_text='Original paragraph.').click()
+        expect(self.page.locator('#visualDialogRC')).to_be_visible()
+        self.page.locator('#visualTextRC').fill('Edited paragraph.\n\n')
+        self.page.locator('#visualApplyRC').click()
+        expect(self.page.locator('#preview')).to_contain_text('Edited paragraph.')
+        expect(self.page.locator('#preview')).to_contain_text('Keep this paragraph.')
+        self.page.locator('#visualUndoRC').click()
+        expect(self.page.locator('#source')).to_have_value(text)
+        expect(self.page.locator('#preview')).to_contain_text('Original paragraph.')
+
+    def test_find_replace(self):
+        self.fill('# Heading\n\nalpha alpha beta.\n')
+        self.page.locator('#find42').click()
+        self.page.locator('#query42').fill('alpha')
+        self.page.locator('#replace42').fill('gamma')
+        self.page.locator('#all42').click()
+        expect(self.page.locator('#source')).to_have_value('# Heading\n\ngamma gamma beta.\n')
+        self.page.locator('#undoReplace422').click()
+        expect(self.page.locator('#source')).to_have_value('# Heading\n\nalpha alpha beta.\n')
+
+    @unittest.skipIf(ARGS.inline, 'Inline document has no usable storage origin')
+    def test_recovery_after_reload(self):
+        text = '# Recovery sentinel\n\nThis draft should survive a reload.\n'
+        self.fill(text)
+        expect(self.page.locator('#saveStatus42')).to_contain_text('Saved locally', timeout=15000)
+        self.page.reload()
+        self.page.locator('#recent42').click()
+        card = self.page.locator('#recentList42 .recent-item42').filter(has_text='Recovery_sentinel')
+        expect(card).to_have_count(1)
+        card.get_by_role('button', name='Restore').click()
+        expect(self.page.locator('#source')).to_have_value(text)
+        expect(self.page.locator('#preview')).to_contain_text('This draft should survive a reload.')
+
+if __name__ == '__main__':
+    unittest.main(argv=[__file__], verbosity=2)
