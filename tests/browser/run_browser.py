@@ -157,6 +157,27 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('#undoReplace422').click()
         expect(self.page.locator('#source')).to_have_value('# Heading\n\nalpha alpha beta.\n')
 
+    def test_render_coordinator_tracks_latest_source(self):
+        self.fill('# First title\n\nFirst content.\n')
+        self.fill('# Latest title\n\nLatest content.\n')
+        expect(self.page).to_have_title('Latest title · JellyForge Studio')
+        expect(self.page.locator('#preview')).to_contain_text('Latest content.')
+        expect(self.page.locator('#preview')).not_to_contain_text('First content.')
+        self.assertEqual(self.page.evaluate('renderedSourceRC'), '# Latest title\n\nLatest content.\n')
+
+    def test_search_matches_literal_punctuation_and_case(self):
+        self.fill('# Search\n\na.b A.B axb a.b\n')
+        self.page.locator('#find42').click()
+        self.page.locator('#query42').fill('a.b')
+        self.page.wait_for_function('matches42().length === 3')
+        self.page.locator('#case42').check()
+        self.page.wait_for_function('matches42().length === 2')
+        self.page.locator('#replace42').fill('literal')
+        self.page.locator('#all42').click()
+        expect(self.page.locator('#source')).to_have_value('# Search\n\nliteral A.B axb literal\n')
+        self.page.locator('#undoReplace422').click()
+        expect(self.page.locator('#source')).to_have_value('# Search\n\na.b A.B axb a.b\n')
+
     def test_portable_project_settings_roundtrip(self):
         text = '# Portable settings\n\nPreserve this document.\n'
         self.fill(text)
