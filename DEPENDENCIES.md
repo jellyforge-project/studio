@@ -1,5 +1,5 @@
 # Dependency inventory
-Reviewed 2026-12-10 against RC3.2 / Foundation 01 source. Versions are pinned in the existing code, not upgraded here.
+Reviewed 2026-12-10 against reconstructed Foundation 05D packages. Versions are pinned in the existing code, not upgraded here.
 
 | Component | Version | License family | Delivery | Purpose |
 |---|---|---|---|---|
@@ -7,6 +7,8 @@ Reviewed 2026-12-10 against RC3.2 / Foundation 01 source. Versions are pinned in
 | KaTeX | 0.16.47 | MIT | Embedded | Math rendering |
 | Latin Modern Math | 1.959 | GFL / LPPL | Embedded | Math font |
 | PDF.js | 4.10.38 | Apache-2.0 | Optional CDN | Experimental PDF text extraction |
+| Playwright | 1.57.0 | Apache-2.0 (upstream) | Development only | Browser automation |
+| pypdf | 5.9.0 | BSD-3-Clause (upstream) | Development only | Inspect synthetic print-test PDFs |
 | Python | 3.10+ recommended | Upstream terms | Development only | Build and tests |
 | Node.js | 22 recommended | Upstream terms | Development only | JS syntax verification |
 | GitHub Actions | checkout v5, setup-python v6, setup-node v5 | Upstream terms | CI only | Automated checks |
@@ -15,3 +17,6 @@ See THIRD-PARTY-NOTICES.txt for upstream links and unresolved obligations. Runti
 
 - `src/vendor/katex.js` SHA-256 `f111791812c47961166efa8adc89f698707d40aff173422e5e774174ee32631e`
 - `src/vendor/marked.js` SHA-256 `0db7abc826b5ac76f6ed11951ae34074ba50438ce6ea8d52889203779e5cbbad`
+
+## Release review
+See RC4-FOUNDATION-06A.md for open provenance, version-range security and redistribution checks. Playwright browser binaries and transitive dependencies are development downloads, not shipped to Studio users. Do not parse untrusted PDFs with the pinned pypdf test dependency.

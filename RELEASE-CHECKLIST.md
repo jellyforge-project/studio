@@ -7,3 +7,6 @@
 - [ ] Test Chrome, Edge, Firefox, Safari/iPad, offline operation, print, import, undo, recovery and long math notes.
 - [ ] Complete accessibility and security review; verify security reporting and replace old screenshots.
 - [ ] Review repository for personal material and secrets; approve publication before enabling public distribution.
+- [ ] Resolve 06A findings in RC4-FOUNDATION-06A.md, including pypdf development dependency review and actual hosting configuration.
+- [ ] Review historical commits and all branches for private material before making the repository public.
+- [ ] Reconcile current website, standalone and offline notices after approval; do not distribute a draft policy as final.
