@@ -1,9 +1,13 @@
+# Changelog
+## RC4 Foundation 02 (private review)
+- Clarify licensing scope, dependency inventory, offline archive notices, privacy and developer documentation. No application runtime or CI workflow changes.
+## RC4 Foundation 01
+- Extract ordered source blocks and add reproducible build checks, architecture documentation and CI. Local Windows tests and two GitHub workflow runs passed; update actions to Node.js 24 runtime.
 ## 1.0 RC3.2
 - Founder-drawn bold JellyMark replaces provisional favicon and header mark.
 - Original assets and six raster icon sizes included.
 - Document engine unchanged.
 
-# Changelog
 ## 1.0 RC3 (private)
 - Rename Print Studio to JellyForge Studio.
 - Add original jellyfish welcome motif and proposed favicon.

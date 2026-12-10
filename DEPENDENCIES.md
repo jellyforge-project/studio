@@ -1,0 +1,17 @@
+# Dependency inventory
+Reviewed 2026-12-10 against RC3.2 / Foundation 01 source. Versions are pinned in the existing code, not upgraded here.
+
+| Component | Version | License family | Delivery | Purpose |
+|---|---|---|---|---|
+| Marked | 17.0.5 | MIT | Embedded | Markdown parsing |
+| KaTeX | 0.16.47 | MIT | Embedded | Math rendering |
+| Latin Modern Math | 1.959 | GFL / LPPL | Embedded | Math font |
+| PDF.js | 4.10.38 | Apache-2.0 | Optional CDN | Experimental PDF text extraction |
+| Python | 3.10+ recommended | Upstream terms | Development only | Build and tests |
+| Node.js | 22 recommended | Upstream terms | Development only | JS syntax verification |
+| GitHub Actions | checkout v5, setup-python v6, setup-node v5 | Upstream terms | CI only | Automated checks |
+
+See THIRD-PARTY-NOTICES.txt for upstream links and unresolved obligations. Runtime dependencies are not automatically updated; review security and compatibility before changing versions. Build tooling does not require users to install Python or Node. No npm install is necessary for Foundation 01. The source hashes below identify local copies, not proof of upstream equivalence.
+
+- `src/vendor/katex.js` SHA-256 `f111791812c47961166efa8adc89f698707d40aff173422e5e774174ee32631e`
+- `src/vendor/marked.js` SHA-256 `0db7abc826b5ac76f6ed11951ae34074ba50438ce6ea8d52889203779e5cbbad`
