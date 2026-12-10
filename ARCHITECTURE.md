@@ -1,12 +1,14 @@
-# Studio architecture — RC4 foundation 1
+# Studio architecture — RC4 foundation 04A
 
-This is a lossless extraction of RC3.2, not a rewrite. Script execution order, global bindings, embedded dependencies, markup, styles and application bytes are unchanged. The displayed app version intentionally remains RC3.2.
+This is a lossless extraction of RC3.2, not a rewrite. Foundation 04A further separates document preprocessing and rendering setup. Script execution order, global bindings, embedded dependencies, markup, styles and application bytes are unchanged. The displayed app version intentionally remains RC3.2.
 
 ## Source map
 
 - `src/studio.template.html`: markup and ordered inline block placeholders.
 - `src/vendor/marked.js`, `katex.js`: existing bundled libraries; upstream notices retained. Do not edit during application refactors.
-- `src/app/core.js`: state and DOM bindings; Markdown preprocessing (`prepareSource`), source mapping (`sourceBlocks`, `renderWithSource`), pagination (`paginate`, `schedulePagination`), render orchestration (`render`), settings, image storage, project import/export, outline, search and local recovery (`saveDraft42`, `recentList42`). These subsystems still share globals.
+- `src/app/core.js`: state and DOM bindings; source mapping (`sourceBlocks`, `renderWithSource`), pagination (`paginate`, `schedulePagination`), render orchestration (`render`), settings, image storage, project import/export, outline, search and local recovery (`saveDraft42`, `recentList42`). These subsystems still share globals.
+- `src/app/document-utils.js`: DOM-independent source preprocessing (`preserveExtraBlankLines`, `normalizeBearLines`, `prepareSource`) and source position mapping.
+- `src/app/render-setup.js`: initial DOM helper, escaping, math and Marked renderer setup, sample content.
 - `src/app/importers.js`: import review and HTML, DOCX and optional PDF conversion; layout diagnostics.
 - `src/app/welcome.js`: header, samples, welcome and about dialog.
 - `src/app/toolbar.js`, `visual-toolbar.js`, `visual-edit.js`, `visual-scope.js`, `font-ready.js`: interface enhancements, editing and font readiness.
@@ -28,4 +30,4 @@ python scripts/studio_build.py check
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-Edit `src/` rather than the generated HTML. Build regenerates the HTML and refreshes the offline ZIP's HTML entry. Other archive notices are unchanged. Never run extract over an existing source tree. The tests check reconstruction, JavaScript syntax, archive parity and fixture presence; they are not browser regression tests. Next: browser behavior tests before splitting core into smaller modules. Keep repository private until licensing and clearance complete.
+Edit `src/` rather than the generated HTML. Build regenerates the HTML and refreshes the offline ZIP's HTML entry. Other archive notices are unchanged. Never run extract over an existing source tree. The tests check reconstruction, JavaScript syntax, archive parity and fixture presence; they are not browser regression tests. Foundation 03 adds browser smoke tests; Foundation 04A adds five preprocessing characterization tests. The three adjacent template markers for render-setup, document-utils and core reconstruct the original single inline script exactly; they are build-time source boundaries, not independent ES modules. The legacy extract command is only for initial RC3.2 extraction and does not reconstruct these finer boundaries. Next: rendering extraction. Keep repository private until licensing and clearance complete.
