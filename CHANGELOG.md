@@ -26,4 +26,4 @@ RC3.2: theme-aware transparent browser favicon, matching dark ink header on ligh
 - Document founder trademark acceptance and historical visual/content approval.
 - Reconcile public-facing licensing and privacy wording.
 - Synchronize the offline archive notices with repository documents.
-- Retain RC4 labeling until a release version is explicitly selected.
+- Founder approved 1.0 RC4 as the initial Public Preview.
