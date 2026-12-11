@@ -308,5 +308,38 @@ class BrowserTests(unittest.TestCase):
         expect(self.page.locator('#source')).to_have_value(text)
         expect(self.page.locator('#preview')).to_contain_text('This draft should survive a reload.')
 
+    @unittest.skipIf(ARGS.inline, 'Inline document has no usable storage origin')
+    def test_recovery_dialog_waits_for_storage(self):
+        text = '# Delayed recovery\n\nThis draft must remain available.\n'
+        self.fill(text)
+        expect(self.page.locator('#saveStatus42')).to_contain_text('Saved locally', timeout=15000)
+        self.page.add_init_script("""(() => {
+          const original = IDBFactory.prototype.open;
+          IDBFactory.prototype.open = function(name, ...args) {
+            const request = original.call(this, name, ...args);
+            if (name === 'print-studio-drafts-v42') {
+              let callback;
+              Object.defineProperty(request, 'onsuccess', {
+                configurable: true, get: () => callback,
+                set: fn => { callback = fn; }
+              });
+              request.addEventListener('success', event => {
+                window.jfReleaseStorage = () => callback.call(request, event);
+              });
+            }
+            return request;
+          };
+        })();""")
+        self.page.reload()
+        self.page.locator('#recent42').click()
+        expect(self.page.locator('#recentList42')).to_contain_text('Opening local storage')
+        self.page.wait_for_function('typeof window.jfReleaseStorage === "function"')
+        self.page.evaluate('window.jfReleaseStorage()')
+        card = self.page.locator('#recentList42 .recent-item42').filter(has_text='Delayed_recovery')
+        expect(card).to_have_count(1)
+        card.get_by_role('button', name='Restore').click()
+        expect(self.page.locator('#source')).to_have_value(text)
+        expect(self.page.locator('#preview')).to_contain_text('This draft must remain available.')
+
 if __name__ == '__main__':
     unittest.main(argv=[__file__], verbosity=2)
