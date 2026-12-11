@@ -35,3 +35,21 @@ The supplied CTAN archive matches the embedded OTF byte-for-byte. Partial-distri
 
 Foundation 06D.1: The original GUST archive is provided unchanged alongside the application, in the offline package and on the website under third-party/latinmodern-math-1959.zip. Original upstream archive: https://www.gust.org.pl/projects/e-foundry/lm-math/download/latinmodern-math-1959.zip. Both supplied upstream archives omit the manifest-listed presentation PDF and differ from the manifest in Word test filenames. This upstream discrepancy remains documented; no assertion is made that all manifest-listed components are available. The application remains independently maintained.
 Original GUST ZIP SHA-256: aaaa060b4ffc091461e875efb9498b9abfa7c7a48f38eb33882868839903a4f8
+
+## December 11, 2026 — Pre-publication vulnerability screening
+
+Direct queries to the Open Source Vulnerabilities (OSV) database returned no known vulnerabilities for the following declared package versions:
+
+| Package | Version | OSV findings |
+|---|---|---|
+| marked | 17.0.5 | None |
+| katex | 0.18.2 | None |
+| pdfjs-dist | 6.5.438 | None |
+| playwright | 1.57.0 | None |
+| pypdf | 7.3.1 | None |
+
+All five queries completed successfully.
+
+GitHub Dependabot reported zero open alerts, but the dependency graph contained no detected dependencies at the time of review. Direct OSV screening was therefore performed independently.
+
+These results represent point-in-time screening of declared package versions, not comprehensive security certification. Upstream artifact integrity, transitive dependencies and future vulnerabilities remain subject to review. The previously documented Latin Modern Math licensing and upstream manifest uncertainty remains applicable.
