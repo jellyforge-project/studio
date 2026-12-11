@@ -21,3 +21,9 @@
 - Add draft legal and contributor documentation.
 
 RC3.2: theme-aware transparent browser favicon, matching dark ink header on light surfaces. Icon is an AI-assisted refinement of founder artwork; pale version uses the same cleaned alpha mask. Browser runtime verification pending. Brand guide remains v0.3.
+
+## December 11, 2026 — RC4 publication preparation
+- Document founder trademark acceptance and historical visual/content approval.
+- Reconcile public-facing licensing and privacy wording.
+- Synchronize the offline archive notices with repository documents.
+- Retain RC4 labeling until a release version is explicitly selected.
