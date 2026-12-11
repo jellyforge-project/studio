@@ -32,3 +32,6 @@ Optional CDN module and matching worker pinned to 6.5.438. Supplied npm archive 
 
 ## 06D font provenance
 The supplied CTAN archive matches the embedded OTF byte-for-byte. Partial-distribution notices are now included in the standalone HTML, website and offline archive. See `licenses/lm-math/PROVENANCE.md` for the manifest discrepancy and remaining complete-work availability review.
+
+Foundation 06D.1: The original GUST archive is provided unchanged alongside the application, in the offline package and on the website under third-party/latinmodern-math-1959.zip. Original upstream archive: https://www.gust.org.pl/projects/e-foundry/lm-math/download/latinmodern-math-1959.zip. Both supplied upstream archives omit the manifest-listed presentation PDF and differ from the manifest in Word test filenames. This upstream discrepancy remains documented; no assertion is made that all manifest-listed components are available. The application remains independently maintained.
+Original GUST ZIP SHA-256: aaaa060b4ffc091461e875efb9498b9abfa7c7a48f38eb33882868839903a4f8
