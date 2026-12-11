@@ -4,7 +4,7 @@ Reviewed 2026-12-10 against reconstructed Foundation 05D packages. Versions are 
 | Component | Version | License family | Delivery | Purpose |
 |---|---|---|---|---|
 | Marked | 17.0.5 | MIT | Embedded | Markdown parsing |
-| KaTeX | 0.16.47 | MIT | Embedded | Math rendering |
+| KaTeX | 0.18.2 | MIT | Embedded | Math rendering |
 | Latin Modern Math | 1.959 | GFL / LPPL | Embedded | Math font |
 | PDF.js | 4.10.38 | Apache-2.0 | Optional CDN | Experimental PDF text extraction |
 | Playwright | 1.57.0 | Apache-2.0 (upstream) | Development only | Browser automation |
@@ -15,7 +15,7 @@ Reviewed 2026-12-10 against reconstructed Foundation 05D packages. Versions are 
 
 See THIRD-PARTY-NOTICES.txt for upstream links and unresolved obligations. Runtime dependencies are not automatically updated; review security and compatibility before changing versions. Build tooling does not require users to install Python or Node. No npm install is necessary for Foundation 01. The source hashes below identify local copies, not proof of upstream equivalence.
 
-- `src/vendor/katex.js` SHA-256 `f111791812c47961166efa8adc89f698707d40aff173422e5e774174ee32631e`
+- `src/vendor/katex.js` SHA-256 `a71ad9be80401d63e6019dd9471252ea76fe90a8961517180a10e9ada50f7e1b`
 - `src/vendor/marked.js` SHA-256 `0db7abc826b5ac76f6ed11951ae34074ba50438ce6ea8d52889203779e5cbbad`
 
 ## Release review
@@ -23,3 +23,6 @@ See RC4-FOUNDATION-06A.md for open provenance, version-range security and redist
 
 ## 06A.2 font evidence
 Embedded Latin Modern Math OTF matches the installed Debian package byte-for-byte; see licenses/lm-math/PROVENANCE.md. Partial-work distribution and final upstream notice verification remain release gates. pypdf 7.3.1 was subsequently installed and verified locally and in all three CI workflows at commit fd3813f (founder report and workflow screenshot). See https://pypi.org/project/pypdf/7.3.1/ and https://github.com/py-pdf/pypdf/security/advisories .
+
+## 06C.2 KaTeX update
+Browser build from supplied npm archive; exact package MIT license embedded in JS. Archive SHA-256: `a71df261a7080b53a4be44ea1b40e8e73e84cdd5d3311239310568e76437c018`. Registry integrity not independently verified. No fonts or CSS added.
