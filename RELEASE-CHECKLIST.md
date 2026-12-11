@@ -1,7 +1,9 @@
 # Public release gate
-- [ ] Founder approves brand policy and verifies independent artwork provenance, AI-assisted derivative scope and educational example rights.
+- [x] Founder approves brand policy, confirms independent artwork and approves eligible sample licensing and public attribution.
+- [ ] Review remaining fixture, screenshot, brand kit and history rights.
 - [ ] Complete similar-name and common-law trademark clearance.
-- [ ] Verify upstream artifacts, exact copyright notices, transitive dependencies and font/LPPL obligations; reconcile embedded notice and standalone license scope.
+- [x] Match embedded font bytes to installed packaged reference.
+- [ ] Verify upstream artifacts, exact copyright notices, transitive dependencies and remaining font/LPPL obligations; reconcile embedded notice and standalone license scope.
 - [ ] Review MIT scope; retire legacy LICENSE-PROPOSED.txt after approval and ensure every distribution includes applicable notices.
 - [ ] Confirm privacy disclosures, hosting logs and optional network behavior.
 - [ ] Test Chrome, Edge, Firefox, Safari/iPad, offline operation, print, import, undo, recovery and long math notes.

@@ -20,3 +20,6 @@ See THIRD-PARTY-NOTICES.txt for upstream links and unresolved obligations. Runti
 
 ## Release review
 See RC4-FOUNDATION-06A.md for open provenance, version-range security and redistribution checks. Playwright browser binaries and transitive dependencies are development downloads, not shipped to Studio users. Do not parse untrusted PDFs with the pinned pypdf test dependency.
+
+## 06A.2 font evidence
+Embedded Latin Modern Math OTF matches the installed Debian package byte-for-byte; see licenses/lm-math/PROVENANCE.md. Partial-work distribution and final upstream notice verification remain release gates. pypdf 7.3.1 (2026-12-08) is an upgrade candidate, not installed or tested by this patch. See https://pypi.org/project/pypdf/7.3.1/ and https://github.com/py-pdf/pypdf/security/advisories .
