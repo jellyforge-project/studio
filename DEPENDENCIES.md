@@ -6,7 +6,7 @@ Reviewed 2026-12-10 against reconstructed Foundation 05D packages. Versions are 
 | Marked | 17.0.5 | MIT | Embedded | Markdown parsing |
 | KaTeX | 0.18.2 | MIT | Embedded | Math rendering |
 | Latin Modern Math | 1.959 | GFL / LPPL | Embedded | Math font |
-| PDF.js | 4.10.38 | Apache-2.0 | Optional CDN | Experimental PDF text extraction |
+| PDF.js | 6.5.438 | Apache-2.0 | Optional CDN | Experimental PDF text extraction |
 | Playwright | 1.57.0 | Apache-2.0 (upstream) | Development only | Browser automation |
 | pypdf | 7.3.1 | BSD-3-Clause (upstream) | Development only | Inspect synthetic print-test PDFs |
 | Python | 3.10+ recommended | Upstream terms | Development only | Build and tests |
@@ -26,3 +26,6 @@ Embedded Latin Modern Math OTF matches the installed Debian package byte-for-byt
 
 ## 06C.2 KaTeX update
 Browser build from supplied npm archive; exact package MIT license embedded in JS. Archive SHA-256: `a71df261a7080b53a4be44ea1b40e8e73e84cdd5d3311239310568e76437c018`. Registry integrity not independently verified. No fonts or CSS added.
+
+## PDF.js upgrade
+Optional CDN module and matching worker pinned to 6.5.438. Supplied npm archive SHA-256: `7461aefcd27c4ef0dd76f9ca5760f09466eb6b3f934432670c12132e7b3d6faa`. Archive metadata and module version agree; registry integrity not independently verified. Text-only import, consent required, WebAssembly and XFA disabled. No PDF.js package files bundled in the application.

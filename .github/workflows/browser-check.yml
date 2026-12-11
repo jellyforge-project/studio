@@ -19,3 +19,14 @@ jobs:
       - run: python -m pip install -r requirements-browser.txt
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
       - run: python tests/browser/run_browser.py --browser ${{ matrix.browser }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Download pinned PDF.js test archive
+        run: |
+          npm pack pdfjs-dist@6.5.438 --pack-destination "$RUNNER_TEMP"
+          echo "7461aefcd27c4ef0dd76f9ca5760f09466eb6b3f934432670c12132e7b3d6faa  $RUNNER_TEMP/pdfjs-dist-6.5.438.tgz" | sha256sum -c -
+      - name: Test PDF import with actual library and synthetic PDFs
+        env:
+          JF_PDFJS_ARCHIVE: ${{ runner.temp }}/pdfjs-dist-6.5.438.tgz
+        run: python tests/browser/run_pdf_import.py --browser ${{ matrix.browser }}
