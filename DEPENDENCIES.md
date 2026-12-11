@@ -29,3 +29,6 @@ Browser build from supplied npm archive; exact package MIT license embedded in J
 
 ## PDF.js upgrade
 Optional CDN module and matching worker pinned to 6.5.438. Supplied npm archive SHA-256: `7461aefcd27c4ef0dd76f9ca5760f09466eb6b3f934432670c12132e7b3d6faa`. Archive metadata and module version agree; registry integrity not independently verified. Text-only import, consent required, WebAssembly and XFA disabled. No PDF.js package files bundled in the application.
+
+## 06D font provenance
+The supplied CTAN archive matches the embedded OTF byte-for-byte. Partial-distribution notices are now included in the standalone HTML, website and offline archive. See `licenses/lm-math/PROVENANCE.md` for the manifest discrepancy and remaining complete-work availability review.
