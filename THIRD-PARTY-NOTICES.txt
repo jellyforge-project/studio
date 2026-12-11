@@ -1,5 +1,5 @@
 JellyForge Studio — third-party inventory, 2026-12-10
-Private development review; not a completed compliance certification.
+Public Preview 1.0 RC4 — third-party distribution review, December 11, 2026. This inventory documents verified provenance, applicable license terms and remaining limitations. It is not a formal compliance certification.
 
 Marked 17.0.5 — MIT. Bundled in src/vendor/marked.js; copyright header and MIT terms retained in HTML. Upstream: https://github.com/markedjs/marked/blob/v17.0.5/LICENSE.md
 KaTeX 0.18.2 — MIT. Bundled browser build with exact package license prepended; separate copy in licenses/katex/LICENSE.txt. Legacy embedded notices retained as historical notices. https://github.com/KaTeX/KaTeX/blob/v0.18.2/LICENSE
@@ -10,3 +10,11 @@ Full legacy notice block copied verbatim from the existing application into lice
 
 Foundation 06D.1: The original GUST archive is provided unchanged alongside the application, in the offline package and on the website under third-party/latinmodern-math-1959.zip. Original upstream archive: https://www.gust.org.pl/projects/e-foundry/lm-math/download/latinmodern-math-1959.zip. Both supplied upstream archives omit the manifest-listed presentation PDF and differ from the manifest in Word test filenames. This upstream discrepancy remains documented; no assertion is made that all manifest-listed components are available. The application remains independently maintained.
 Original GUST ZIP SHA-256: aaaa060b4ffc091461e875efb9498b9abfa7c7a48f38eb33882868839903a4f8
+
+December 11, 2026 — Final artifact verification
+
+Official npm registry integrity checks passed for Marked 17.0.5, KaTeX 0.18.2 and PDF.js 6.5.438. The embedded Marked and KaTeX builds were matched against their official upstream packages. Both pinned PDF.js CDN files matched the corresponding official npm package files byte-for-byte at the time of verification.
+
+Direct OSV vulnerability queries returned no known vulnerabilities for the five declared JavaScript and Python package versions reviewed. These findings do not constitute comprehensive security certification or guarantee future dependency integrity.
+
+The Latin Modern Math 1.959 font remains unmodified. The original upstream archive and applicable notices are retained. The upstream manifest discrepancy remains unresolved and documented in licenses/lm-math/PROVENANCE.md. No formal licensing clearance or upstream maintainer confirmation is claimed.

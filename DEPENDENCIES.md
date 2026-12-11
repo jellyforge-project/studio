@@ -53,3 +53,18 @@ All five queries completed successfully.
 GitHub Dependabot reported zero open alerts, but the dependency graph contained no detected dependencies at the time of review. Direct OSV screening was therefore performed independently.
 
 These results represent point-in-time screening of declared package versions, not comprehensive security certification. Upstream artifact integrity, transitive dependencies and future vulnerabilities remain subject to review. The previously documented Latin Modern Math licensing and upstream manifest uncertainty remains applicable.
+
+## December 11, 2026 — Upstream artifact verification
+
+Official npm registry archives for Marked 17.0.5, KaTeX 0.18.2 and PDF.js 6.5.438 were downloaded and successfully verified against their published registry integrity fingerprints.
+
+- Marked: the embedded JavaScript contains the exact upstream `package/lib/marked.umd.js` build.
+- KaTeX: the embedded JavaScript contains the exact upstream `package/dist/katex.min.js` build.
+- PDF.js: both pinned jsDelivr module and worker files matched their corresponding official npm package files byte-for-byte.
+- Previously recorded local JavaScript and package archive SHA-256 fingerprints were confirmed.
+
+These findings supersede the earlier statements regarding unverified npm registry integrity. CDN verification is point-in-time and does not enforce integrity on future downloads.
+
+The Latin Modern Math upstream manifest discrepancy remains documented. The founder has accepted the residual uncertainty, but no formal licensing clearance or maintainer confirmation is claimed.
+
+Native-device testing, comprehensive accessibility assessment and transitive dependency review remain areas for future improvement.
