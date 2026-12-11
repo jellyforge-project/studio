@@ -8,7 +8,7 @@ Reviewed 2026-12-10 against reconstructed Foundation 05D packages. Versions are 
 | Latin Modern Math | 1.959 | GFL / LPPL | Embedded | Math font |
 | PDF.js | 4.10.38 | Apache-2.0 | Optional CDN | Experimental PDF text extraction |
 | Playwright | 1.57.0 | Apache-2.0 (upstream) | Development only | Browser automation |
-| pypdf | 5.9.0 | BSD-3-Clause (upstream) | Development only | Inspect synthetic print-test PDFs |
+| pypdf | 7.3.1 | BSD-3-Clause (upstream) | Development only | Inspect synthetic print-test PDFs |
 | Python | 3.10+ recommended | Upstream terms | Development only | Build and tests |
 | Node.js | 22 recommended | Upstream terms | Development only | JS syntax verification |
 | GitHub Actions | checkout v5, setup-python v6, setup-node v5 | Upstream terms | CI only | Automated checks |
@@ -22,4 +22,4 @@ See THIRD-PARTY-NOTICES.txt for upstream links and unresolved obligations. Runti
 See RC4-FOUNDATION-06A.md for open provenance, version-range security and redistribution checks. Playwright browser binaries and transitive dependencies are development downloads, not shipped to Studio users. Do not parse untrusted PDFs with the pinned pypdf test dependency.
 
 ## 06A.2 font evidence
-Embedded Latin Modern Math OTF matches the installed Debian package byte-for-byte; see licenses/lm-math/PROVENANCE.md. Partial-work distribution and final upstream notice verification remain release gates. pypdf 7.3.1 (2026-12-08) is an upgrade candidate, not installed or tested by this patch. See https://pypi.org/project/pypdf/7.3.1/ and https://github.com/py-pdf/pypdf/security/advisories .
+Embedded Latin Modern Math OTF matches the installed Debian package byte-for-byte; see licenses/lm-math/PROVENANCE.md. Partial-work distribution and final upstream notice verification remain release gates. pypdf 7.3.1 was subsequently installed and verified locally and in all three CI workflows at commit fd3813f (founder report and workflow screenshot). See https://pypi.org/project/pypdf/7.3.1/ and https://github.com/py-pdf/pypdf/security/advisories .

@@ -1,4 +1,9 @@
 # Changelog
+## 1.0 RC4 (private integration)
+- Organize rendering, pagination, recovery and coordination source.
+- Add security regression coverage, accessibility improvements, cross-browser CI and PDF verification.
+- Apply founder licensing approvals and document dependency provenance.
+- Update application and website version labels; public release gates remain open.
 ## RC4 Foundation 02 (private review)
 - Clarify licensing scope, dependency inventory, offline archive notices, privacy and developer documentation. No application runtime or CI workflow changes.
 ## RC4 Foundation 01
