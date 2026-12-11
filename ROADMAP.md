@@ -1,5 +1,8 @@
 # Roadmap
-1. Verify RC3 browser and print behavior, accessibility, privacy and licensing.
-2. Publish a stable first release after clearance.
-3. Modularize rendering, editing and storage; add regression automation.
-4. Explore local OCR, rich-text blocks, templates and version history.
+1. Foundation 01: source organization, reproducible build and CI (verified).
+2. Foundation 02: licensing and developer documentation (private review; unresolved compliance gates remain).
+3. Foundation 03: functional browser tests for editing, import, pagination, storage and print.
+4. Foundation 04: isolate document engine subsystems gradually.
+5. Foundation 05: security and accessibility review.
+6. Foundation 06: integration and private tester feedback, then public beta only after release gate approval.
+Future concepts: local OCR, richer editing, templates and document restructuring. No release dates promised.

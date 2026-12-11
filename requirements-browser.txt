@@ -1,0 +1,2 @@
+# Developer-only browser automation; not bundled with Studio.
+playwright==1.57.0

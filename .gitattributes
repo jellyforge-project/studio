@@ -1,0 +1,12 @@
+# Preserve exact source/build bytes across Windows and Unix.
+* text=auto
+*.html -text
+*.js -text
+*.css -text
+*.png binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.py text eol=lf
+*.yml text eol=lf

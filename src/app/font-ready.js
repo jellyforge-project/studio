@@ -1,0 +1,1 @@
+if(document.fonts)document.fonts.ready.then(()=>{if($('source').value.trim())schedulePagination();});

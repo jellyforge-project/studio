@@ -1,6 +1,12 @@
-PRIVATE REVIEW INVENTORY — not a completed compliance audit
-Marked v17.0.5 — MIT; embedded upstream notice retained.
-KaTeX — MIT; exact version and component notices to verify; embedded notices retained.
-Latin Modern Math — GUST Font License; embedded font and notices retained unchanged from RC2.2.
-PDF.js 4.10.38 — Apache-2.0; optional remote download, not bundled as a separate dependency. Verify upstream distribution/notice requirements.
-Review exact versions, source provenance and full applicable notices before public distribution. No third-party code or fonts are relicensed by JellyForge.
+JellyForge Studio — third-party inventory, 2026-12-10
+Private development review; not a completed compliance certification.
+
+Marked 17.0.5 — MIT. Bundled in src/vendor/marked.js; copyright header and MIT terms retained in HTML. Upstream: https://github.com/markedjs/marked/blob/v17.0.5/LICENSE.md
+KaTeX 0.18.2 — MIT. Bundled browser build with exact package license prepended; separate copy in licenses/katex/LICENSE.txt. Legacy embedded notices retained as historical notices. https://github.com/KaTeX/KaTeX/blob/v0.18.2/LICENSE
+Latin Modern Math 1.959 (2014-09-05). Copyright 2012–2014 for the math extensions by B. Jackowski, P. Strzelczyk and P. Pianowski (on behalf of TeX Users Groups). GUST Font License, incorporating LPPL 1.3c or later. JellyForge embeds a partial distribution: the original OpenType font bytes and internal names are unchanged; Base64 embedding and the NoteMath CSS alias are integration changes. Other upstream components are omitted from the application. JellyForge is independently supported; no upstream author support or endorsement is implied. Original distribution and license: https://ctan.org/pkg/lm-math ; https://mirrors.ctan.org/fonts/lm-math.zip ; https://www.latex-project.org/lppl/lppl-1-3c/ . JellyForge's MIT license does not supersede these terms. See licenses/lm-math/PROVENANCE.md for fingerprints and unresolved manifest discrepancy.
+PDF.js 6.5.438 — Apache-2.0. Optional CDN module and worker; not bundled in offline package. https://github.com/mozilla/pdf.js/blob/v6.5.438/LICENSE
+
+Full legacy notice block copied verbatim from the existing application into licenses/EMBEDDED-NOTICES.txt. No third-party work is relicensed under JellyForge's MIT terms. Final audit must verify exact upstream artifacts, notices, font obligations, and standalone distribution notice placement.
+
+Foundation 06D.1: The original GUST archive is provided unchanged alongside the application, in the offline package and on the website under third-party/latinmodern-math-1959.zip. Original upstream archive: https://www.gust.org.pl/projects/e-foundry/lm-math/download/latinmodern-math-1959.zip. Both supplied upstream archives omit the manifest-listed presentation PDF and differ from the manifest in Word test filenames. This upstream discrepancy remains documented; no assertion is made that all manifest-listed components are available. The application remains independently maintained.
+Original GUST ZIP SHA-256: aaaa060b4ffc091461e875efb9498b9abfa7c7a48f38eb33882868839903a4f8

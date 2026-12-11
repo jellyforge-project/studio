@@ -1,0 +1,22 @@
+
+#preview.compact44 .paper{--gap:min(2pt,var(--base-gap44,4pt))}
+#preview.compact44 .paper h1,#preview.compact44 .paper h2,#preview.compact44 .paper h3,#preview.compact44 .paper h4{margin-top:7pt;margin-bottom:3pt}
+#preview.compact44 .paper h1{padding-bottom:4pt}
+#preview.compact44 .paper .sheet-body>:first-child{margin-top:0}
+#preview.compact44 .paper .sheet-body>:last-child{margin-bottom:0}
+#preview.compact44 .paper .callout{margin:4pt 0;padding:4pt 7pt}
+#preview.compact44 .paper .mathblock{margin:3pt 0;padding:1pt 0}
+#preview.compact44 .paper table{margin:4pt 0}
+#preview.compact44 .paper th,#preview.compact44 .paper td{padding:2.5pt 4pt}
+#preview.compact44 .paper ul,#preview.compact44 .paper ol{margin:2pt 0 4pt}
+#preview.compact44 .paper li{margin:.5pt 0}
+#layout44 .layout44-divider{border-top:1px solid #e7e1ed;margin:12px 0}
+#layout44 .layout44-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#layout44 .layout44-head button{font-size:12px;padding:6px 9px}
+#layoutBadge44{font-size:11px;font-weight:500;color:#78648c;margin-left:5px}
+#layoutList44{display:grid;gap:6px;max-height:320px;overflow:auto}
+#layoutList44 button{text-align:left;display:grid;grid-template-columns:1fr auto;gap:3px 8px;background:#f7f4fa;border:1px solid #e7e0ef;border-radius:7px;padding:8px;white-space:normal}
+#layoutList44 button small{grid-column:1/-1;font-weight:400;line-height:1.35;color:#655b70}
+#layoutList44 button[data-level="warning"]{border-left:3px solid #d09c40}
+@media screen{#preview .layout-focus44{outline:2px solid #8d6cbb;outline-offset:3px}}
+@media print{#preview .layout-focus44{outline:none!important}}

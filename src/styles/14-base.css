@@ -1,0 +1,16 @@
+
+#visualDialogRC[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);overflow:hidden;padding:0;box-sizing:border-box}
+#visualDialogRC .guide-head{flex:none;position:static;padding:12px 18px}
+#visualDialogRC .rc-actions{flex:none;display:flex;gap:8px;padding:8px 18px;border-bottom:1px solid #e5deed;background:#faf8fc}
+#visualDialogRC .rc-actions button{padding:9px 12px;min-height:36px}
+#visualDialogRC #visualApplyRC{background:#72559a;color:white}
+#visualDialogRC .guide-body{display:block;overflow:auto;min-height:0;padding:12px 18px}
+#visualDialogRC .guide-body label{display:block;margin:8px 0}
+#visualDialogRC textarea{height:clamp(100px,34vh,300px);min-height:100px;display:block;margin-top:5px}
+#visualDialogRC .note{margin:7px 0}
+#visualUndoRC{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:4px;padding:7px 9px;background:#eee8f5;color:#51415f;border-radius:7px;font-size:12px}
+#visualUndoRC:disabled{opacity:.45;cursor:default}
+@media(max-width:1200px){#visualUndoRC .undoLabelRC{display:none}}
+.paper.sheet.overflow-page{height:auto;min-height:calc(var(--paper-height) - .25mm)}
+.paper.sheet.overflow-page .sheet-body{height:auto;min-height:0;display:flow-root}
+@media print{#visualUndoRC{display:none!important}}

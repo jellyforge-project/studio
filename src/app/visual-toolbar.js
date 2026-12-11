@@ -1,0 +1,10 @@
+
+(()=>{const mode=$('syncMode'),label=mode.closest('label');let previous='click';
+mode.options[0].textContent='On click';mode.title='On click locates Markdown; Off disables synchronized navigation.';mode.setAttribute('aria-label','Navigation synchronization');
+const opt=Array.from(mode.options).find(o=>o.value==='visual');if(opt)opt.hidden=true;
+const button=document.createElement('button');button.type='button';button.id='visualToggleRC';button.title='Visual Edit: edit or delete document content from the preview';button.setAttribute('aria-label','Visual Edit');button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-12 12-6 1 1-6zM13 6l5 5"/></svg><span class="visualTextRC">Visual Edit</span>';label.after(button);
+const hint=document.createElement('div');hint.id='visualHintRC';hint.textContent='Visual Edit is on · Click a paragraph to edit its source, or a heading to edit or delete its entire section. Click Visual Edit again to exit.';document.getElementById('studioTop').append(hint);
+function sync(){const active=mode.value==='visual';button.setAttribute('aria-pressed',String(active));label.hidden=true;label.style.display='none';if(!active)previous='click';}
+button.onclick=()=>{mode.value=mode.value==='visual'?previous:'visual';mode.dispatchEvent(new Event('change',{bubbles:true}));if(mode.value==='visual'&&document.body.dataset.workspace==='editor')setWorkspace41('split');};mode.addEventListener('change',sync);mode.value='click';mode.dispatchEvent(new Event('change'));button.after($('visualUndoRC'));sync();
+const dialog=$('visualDialogRC');dialog.querySelector('.guide-head').after(dialog.querySelector('.rc-actions'));dialog.querySelector('.guide-body').insertAdjacentHTML('afterbegin','<p class="note" style="margin:0">Choose Selected block for just this item, or Entire section for a heading and everything beneath it, stopping at the next heading of equal or higher level.</p>');
+})();
