@@ -6,3 +6,80 @@
 
 /* RC4 website refresh */
 header strong{font-size:18px;letter-spacing:-.025em}nav a{text-decoration:none;font-weight:600}.hero{padding:64px 24px 28px;margin-bottom:24px;border:1px solid #e3d9ed;border-radius:28px;background:linear-gradient(155deg,#f9f6fc,#e9e0f3)}.hero:before{opacity:.1}.hero-copy{max-width:820px;margin:auto}.hero h1{font-size:clamp(40px,7vw,76px)}.hero figure{margin:36px auto 0}.hero .small{margin:14px auto}.principles,.release-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.principles{padding:20px 0;border-bottom:1px solid #e2dbe9}.principles div,.release-stats div{text-align:center;padding:12px}.principles strong,.release-stats strong{display:block;color:#433152}.principles span,.release-stats span{display:block;color:#65596f;font-size:13px}.release-panel{text-align:center;background:#e9e0f3;border:1px solid #d9cbe7;border-radius:24px;padding:36px 24px}.release-panel p{max-width:700px;margin:16px auto}.release-stats strong{font-size:32px;line-height:1.2}.release-panel .buttons{margin-top:24px}.button:hover{background:#eee7f5}.primary:hover{background:#59417e}.button:focus-visible,nav a:focus-visible{outline:3px solid #59417e;outline-offset:4px}@media(max-width:550px){.hero{padding:30px 16px 20px}.principles,.release-stats{grid-template-columns:1fr}.release-panel{padding:24px 16px}header,main,footer{padding:16px}nav{flex-wrap:wrap;gap:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* JellyLab beta tester invitation */
+.beta-invite {
+  margin: 1.8rem auto 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(128, 96, 170, 0.18);
+  max-width: 460px;
+  text-align: center;
+}
+
+.beta-invite p {
+  margin: 0 0 0.8rem;
+  font-size: 0.95rem;
+}
+
+.beta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.4rem;
+  border-radius: 12px;
+  background: rgba(148, 115, 199, 0.15);
+  border: 1px solid rgba(148, 115, 199, 0.3);
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.beta-button:hover {
+  background: rgba(148, 115, 199, 0.25);
+  transform: translateY(-2px);
+}
+
+.beta-invite small {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* JellyForge brand navigation */
+.jf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.jf-brand:hover {
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+.jf-brand strong {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.jf-brand:focus-visible {
+  outline: 2px solid #9473c7;
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* Homepage Founding Bloom */
+.home-bloom { text-align:center; padding:clamp(1.5rem,4vw,3rem); margin:2rem 0; border:1px solid rgba(148,115,199,.25); border-radius:24px; background:rgba(148,115,199,.09); }
+.home-bloom h2 { margin:.4rem 0; }
+.home-bloom p { max-width:680px; margin:.8rem auto; }
+.home-bloom-motto { font-style:italic; }
+.home-bloom .jf-bloom-art { display:flex; justify-content:center; flex-wrap:wrap; gap:1rem; margin:1.2rem auto; }
+.home-bloom .buttons { justify-content:center; flex-wrap:wrap; }
+/* Founding Bloom artwork */
+.jf-bloom-art.jf-real-bloom { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:clamp(.3rem,1.5vw,1rem); }
+.jf-bloom-art.jf-real-bloom img { display:block; width:clamp(65px,10vw,100px); height:auto; aspect-ratio:1; object-fit:contain; border:0; box-shadow:none; background:#faf7fc; border-radius:16px; }
+.jf-bloom-credit { font-size:.75rem; text-align:center; margin:.35rem 0 1rem; }

@@ -1,0 +1,25 @@
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;font:14px system-ui,sans-serif;background:#f5effc;color:#302044}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px;background:#eee5f8;border-bottom:1px solid #ded2ef}header span{flex:1}a{color:#6742a0}button{font:inherit;color:#49326d;background:white;border:1px solid #cbb8e6;border-radius:8px;padding:7px 10px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #9473c7;outline-offset:2px}#studio{width:100%;flex:1;min-height:0;border:0}#lab-panel{position:fixed;z-index:20;right:12px;top:60px;bottom:12px;width:min(420px,calc(100% - 24px));display:flex;flex-direction:column;border:1px solid #cbb8e6;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px #30204433;background:#fcfaff}#lab-panel[hidden]{display:none}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#eee5f8}.detection{padding:10px 14px;border-bottom:1px solid #ded2ef;font-size:12px}.detection p{margin:6px 0}#notebook{border:0;width:100%;flex:1;min-height:0}@media(max-width:540px){#lab-panel{top:95px;right:6px;bottom:6px;width:calc(100% - 12px)}}@media(prefers-color-scheme:dark){body,#lab-panel{background:#20192c;color:#f1e8ff}header,.panel-head{background:#392b4d}a{color:#c8a9ff}button{background:#302044;color:#f1e8ff}}
+.lab-toast{position:fixed;z-index:50;bottom:20px;left:20px;max-width:calc(100% - 40px);width:290px;padding:16px 20px;border:1px solid #bca3d9;border-radius:16px;background:#f6efff;color:#433152;box-shadow:0 8px 30px #30204430;pointer-events:none;display:grid;gap:5px}.lab-toast[hidden]{display:none}.lab-toast strong{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#72559a}.lab-toast span{font-size:19px;font-weight:700}.lab-toast small{font-size:12px}@media(prefers-color-scheme:dark){.lab-toast{background:#302044;color:#f1e8ff}.lab-toast strong{color:#c8a9ff}}
+
+body.jl-header-ready > header{display:none}body.jl-header-ready #lab-panel{top:72px}body:not(.jl-header-ready)>header{background:#362448;color:#f5edff}body:not(.jl-header-ready)>header a{color:#f5edff}@media(max-width:540px){body.jl-header-ready #lab-panel{top:110px}}
+
+/* JellyLab celebration v1 */
+.lab-toast{top:16px;bottom:auto;left:50%;transform:translateX(-50%);width:460px;max-width:calc(100% - 24px);padding:20px 24px;display:flex;align-items:center;gap:18px;background:linear-gradient(125deg,#362448,#65428a);color:#fff;border:2px solid #dfbf79;border-radius:18px;box-shadow:0 10px 40px #24133666;animation:lab-celebrate .45s cubic-bezier(.2,.8,.2,1) both}
+.lab-toast[hidden]{display:none}.lab-toast-copy{display:grid;gap:5px;min-width:0}.lab-toast strong{color:#ffe1a0;font-size:12px;letter-spacing:.12em}.lab-toast span{font-size:25px;line-height:1.2;color:#fff}.lab-toast small{font-size:14px;color:#f2e8ff}.lab-toast-emblem{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:50%;border:1px solid #dfbf79;background:#ffffff19;font-size:36px}
+@keyframes lab-celebrate{from{opacity:0;transform:translate(-50%,-30px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(max-width:480px){.lab-toast{padding:14px;gap:12px}.lab-toast span{font-size:21px}.lab-toast-emblem{width:46px;height:46px;font-size:27px}}
+@media(prefers-reduced-motion:reduce){.lab-toast{animation:none}}
+
+.lab-toast-emblem img{width:54px;height:54px;object-fit:contain;background:#faf7fc;border-radius:50%;padding:3px}.lab-toast-quiet{top:auto;bottom:16px;left:16px;transform:none;width:300px;padding:10px;animation:none}.lab-toast-quiet span{font-size:16px}.lab-toast-quiet .lab-toast-emblem{width:42px;height:42px}.lab-toast-quiet .lab-toast-emblem img{width:36px;height:36px}.lab-toast-quiet small{font-size:12px}html[data-jf-theme=dark] #lab-panel,html[data-jf-theme=dark] body{background:#211b2c;color:#f1e8ff}html[data-jf-theme=dark] .panel-head{background:#392b4d;color:#f1e8ff}html[data-jf-theme=light] #lab-panel,html[data-jf-theme=light] body{background:#fcfaff;color:#302044}html[data-jf-theme=light] .panel-head{background:#eee5f8;color:#302044}
+
+/* Transparent companion notification artwork */
+.lab-toast-emblem{background:transparent;border:0}.lab-toast-emblem img{background:transparent;border-radius:0;padding:0;filter:drop-shadow(0 0 1px #f2e8ff)}
+
+/* Notebook companion sizing */
+@media screen {
+#lab-panel {width:min(380px,calc(100% - 24px));}
+#lab-panel .panel-head {padding:7px 11px;min-height:40px;}
+#lab-panel .panel-head button {padding:4px 8px;min-height:28px;}
+html[data-jf-theme=dark] #lab-panel .panel-head button {background:#392b4d;color:#f1e8ff;border-color:#665478;}
+@media(max-width:540px){#lab-panel{width:calc(100% - 12px);}}
+}

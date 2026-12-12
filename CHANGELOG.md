@@ -27,3 +27,9 @@ RC3.2: theme-aware transparent browser favicon, matching dark ink header on ligh
 - Reconcile public-facing licensing and privacy wording.
 - Synchronize the offline archive notices with repository documents.
 - Founder approved 1.0 RC4 as the initial Public Preview.
+
+## 1.0 RC4 — Beneath the Surface (community update)
+- Refresh the website and add Light, Dark and System appearance options.
+- Introduce JellyLab, Founding Bloom, six exploration missions and a local Lab Notebook with optional milestone detection, companions, progressive hints and rewards.
+- Add voluntary feedback shortcuts to Studio and JellyLab, plus optional community registration and project support.
+- Retain the 1.0 RC4 Public Preview designation; this is not a stable release.

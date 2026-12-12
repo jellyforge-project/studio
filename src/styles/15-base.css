@@ -17,3 +17,48 @@
 @media screen and (forced-colors: active) {
  :is(button,input,select,textarea,summary,a[href],[tabindex]):focus-visible {outline-color:Highlight !important;}
 }
+
+/* Workspace appearance only: paper and print rules are unchanged. */
+#jf-appearance{width:auto;max-width:110px;margin:0;font:inherit;padding:7px;border-radius:8px}
+@media screen {
+html[data-jf-theme=dark] body{background:#211b2c!important;color:#eaddf6}
+html[data-jf-theme=dark] #studioTop,html[data-jf-theme=dark] #studioTop header,html[data-jf-theme=dark] .workspace-bar,html[data-jf-theme=dark] main>aside,html[data-jf-theme=dark] .studio-actions,html[data-jf-theme=dark] .studio-scroll,html[data-jf-theme=dark] .preview-pane{background:#2b2338!important;color:#eee5f8!important;border-color:#514363!important}
+html[data-jf-theme=dark] :is(aside,header,.workspace-bar,dialog,.welcome45) :is(button,select,textarea,input:not([type=checkbox]):not([type=range]):not([type=radio]),.jf-studio-home,.preset-card,.recent-item42,.outline-rowRC,.guide-source,.guide-entry,.section-body,.studio-section,.local42,.nav42,.tool-group,.slot,.hf-panel,.font-pairs422){background:#382d49!important;color:#eee5f8!important;border-color:#665478!important;color-scheme:dark}
+html[data-jf-theme=dark] :is(aside,header,.workspace-bar,dialog,.welcome45) :is(label,summary,h1,h2,h3,p,small,.note,.status,.local-label,.doc-label,.muted,.tagline,.welcome-foot45,.welcome-icon45,.tool-group-label,.editorFormatRC){color:#e0d2ef!important}
+html[data-jf-theme=dark] :is(aside,header,dialog,.welcome45) a{color:#d7baff!important}
+html[data-jf-theme=dark] :is(dialog,.welcome45,.guide-head,.guide-body){background:#2b2338!important;color:#eee5f8!important;border-color:#665478!important}
+html[data-jf-theme=dark] :is(aside,header,.workspace-bar,dialog) :is(button.primary,button[aria-pressed=true]){background:#7956a4!important;color:white!important}
+html[data-jf-theme=dark] .brand45,html[data-jf-theme=dark] .welcome-logo img{filter:brightness(0) invert(1)}
+html[data-jf-theme=dark] .screen-label{color:#d2c2e5!important}
+}
+
+/* Refined workspace typography, never document typography. */
+@media screen {
+#studioTop :is(button,label,select),main>aside :is(button,summary,strong,label),.welcome45 :is(strong,button),dialog :is(button,h2,h3){font-weight:550!important}
+#studioTop header h1,.welcome45 h2{font-weight:650!important;letter-spacing:-.02em}
+main>aside :is(p,small,.note),.welcome45 p{line-height:1.55}
+html[data-jf-theme=dark] #studioTop .workspace-modes{background:#30263e!important;border-color:#514363!important}
+html[data-jf-theme=dark] #studioTop .workspace-modes button[data-mode]{background:transparent!important;color:#d8cce8!important;box-shadow:none!important}
+html[data-jf-theme=dark] #studioTop .workspace-modes button[data-mode][aria-pressed=true]{background:#745597!important;color:#fff!important}
+html[data-jf-theme=dark] :is(main>aside,#studioTop,dialog){color-scheme:dark;scrollbar-color:#80679f #2b2338}
+html[data-jf-theme=dark] #studioTop :is(button,input,select):disabled{opacity:.55}
+html[data-jf-theme=dark] :is(main>aside,#studioTop,dialog) :focus-visible{outline-color:#c6a9ef!important}
+}
+
+/* JF feedback header v1 */
+@media screen {
+#studioTop header, #studioTop header.jl-integrated {display:flex;flex-wrap:wrap!important;align-items:center;gap:8px!important;}
+#studioTop header .brand-row451 {flex:1 0 auto!important;min-width:0;max-width:100%;}
+#studioTop header .brand-copy451 {min-width:0;}
+#studioTop header .brand-copy451 h1 {white-space:nowrap;font-size:clamp(17px,2vw,23px);}
+#studioTop header .brand-copy451 p {font-size:12px;line-height:1.35;}
+#studioTop header :is(button,select,a.jf-studio-home,a.jl-exit,a.jf-feedback-link) {flex:0 0 auto;white-space:nowrap;margin-inline:0!important;}
+#studioTop header .jf-feedback-link {display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border:1px solid #9473c780;border-radius:8px;color:#56377d;background:#9473c712;text-decoration:none;font-size:12px;font-weight:550;}
+#studioTop header .jf-feedback-link:hover {background:#9473c730;}
+#studioTop header .jf-feedback-link:focus-visible {outline:2px solid #9473c7;outline-offset:3px;}
+html[data-jf-theme=dark] #studioTop header .jf-feedback-link,#studioTop header.jl-integrated .jf-feedback-link {color:#f0e5ff!important;background:#59416f!important;border-color:#9d86b4!important;}
+@media(max-width:1450px){#studioTop header .local-label{display:none!important;}#studioTop header .jl-mode{display:none!important;}}
+@media(max-width:1000px){#studioTop header .brand-row451{flex:1 0 100%!important;}#studioTop header{padding:8px 12px!important;}}
+@media(max-width:480px){#studioTop header .brand-copy451 h1{white-space:normal;}#studioTop header .brand-copy451 p{font-size:11px;}#studioTop header :is(button,select,a.jf-studio-home,a.jl-exit,a.jf-feedback-link){padding:6px 8px!important;font-size:11px!important;}}
+}
+@media print{.jf-feedback-link{display:none!important;}}

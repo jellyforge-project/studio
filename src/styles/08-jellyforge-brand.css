@@ -9,3 +9,46 @@
 #studioTop button:focus-visible,.welcome45 button:focus-visible{outline:3px solid #72559a;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.welcome-grid45 button,.sample-grid45 button{transition:none;transform:none!important;}}
 }@media print{.welcome45:before{display:none!important}}
+/* JellyForge homepage navigation */
+.studio-home-brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+.studio-home-brand:hover {
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.studio-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border: 1px solid rgba(148, 115, 199, 0.35);
+  border-radius: 8px;
+  background: rgba(148, 115, 199, 0.08);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.studio-home-link:hover {
+  background: rgba(148, 115, 199, 0.18);
+}
+
+.studio-home-link:focus-visible,
+.studio-home-brand:focus-visible {
+  outline: 2px solid #9473c7;
+  outline-offset: 4px;
+}
+/* JF clickable logo and separate Home */
+@media screen {
+  #studioTop header .jf-studio-logo-home { text-decoration: none; color: inherit; flex-shrink: 0; }
+  #studioTop header .jf-studio-home { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; margin-inline-start: 8px; padding: 6px 12px; border: 1px solid #9473c766; border-radius: 8px; color: inherit; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  #studioTop header .jf-studio-home:hover { background: #9473c726; }
+  #studioTop header .jf-studio-home:focus-visible, #studioTop header .jf-studio-logo-home:focus-visible { outline: 2px solid #9473c7; outline-offset: 3px; }
+}
+@media print { .jf-studio-home { display: none !important; } }

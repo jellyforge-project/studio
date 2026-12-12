@@ -275,3 +275,19 @@ upstream distribution of the Latin Modern fonts.
 <style>@@JF_BLOCK:styles/15-base.css@@</style>
 <script>@@JF_BLOCK:app/visual-scope.js@@</script>
 </html>
+
+<!-- JF HOME LINK -->
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  const header = document.querySelector('#studioTop header');
+  if (!header || header.querySelector('.jf-studio-home')) return;
+  const link = document.createElement('a');
+  link.className = 'jf-studio-home';
+  link.href = 'https://jellyforge-project.github.io/studio/';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'Home';
+  link.setAttribute('aria-label', 'JellyForge home (opens in a new tab)');
+  header.appendChild(link);
+});
+</script>
