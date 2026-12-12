@@ -147,3 +147,53 @@ body.jl-ocean .jl .jl-card,body.jl-ocean .jl .jl-passport,body.jl-ocean .jl .jl-
 /* JF optional mission feedback v1 */
 @media screen{body.jl-ocean .jl-mission-ripple{margin:12px 0;padding:12px;background:var(--ocean-bg);border-left:3px solid var(--ocean-gold);border-radius:8px;}body.jl-ocean .jl-mission-ripple[hidden]{display:none!important;}body.jl-ocean .jl-mission-ripple strong{color:var(--ocean-gold);}body.jl-ocean .jl-mission-ripple p{margin:6px 0 10px;}body.jl-ocean .jl-mission-ripple .jl-btn{display:inline-flex;margin:3px 4px 3px 0;}}
 @media print{.jl-mission-ripple{display:none!important;}}
+
+/* Field Notes dashboard: preserve existing notebook data and controls. */
+@media screen {
+body.jl-ocean .jl [hidden]{display:none!important;}
+body.jl-ocean .jl #notebook .jl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0;}
+body.jl-ocean .jl #notebook .jl-stats div{background:var(--ocean-panel);border:1px solid var(--ocean-line);border-radius:10px;padding:10px 3px;min-width:0;text-align:center;}
+body.jl-ocean #jl-tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:3px;background:var(--ocean-bg);padding:6px 0;border-bottom:1px solid var(--ocean-line);}
+body.jl-ocean #jl-tabs button{flex:1 1 auto;min-width:0;font-size:.8rem;padding:10px 5px;}
+body.jl-ocean #overview .jl-card{padding:14px;margin:10px 0;border:1px solid var(--ocean-line);border-radius:12px;}
+body.jl-ocean #overview h2{font-size:1.05rem;margin:6px 0;}
+body.jl-ocean .jl-recent{display:grid;gap:6px;margin:8px 0;}
+body.jl-ocean #overview .jl-recent .jl-discovery{margin:0;padding:7px;}
+body.jl-ocean #overview .jl-recent .jl-discovery img{width:34px;height:34px;object-fit:contain;}
+body.jl-ocean #jl-detection-home label{display:flex;gap:8px;align-items:center;font-weight:600;}
+body.jl-ocean #jl-detection-home p{font-size:.78rem;line-height:1.5;}
+body.jl-ocean #jl-notebook-tools{gap:8px;justify-content:space-between;}
+body.jl-ocean #jl-notebook-tools button{background:var(--ocean-panel);border:1px solid var(--ocean-line);border-radius:8px;padding:9px 12px;}
+#jl-feedback-dialog{box-sizing:border-box;width:min(95vw,560px);max-height:94vh;border:1px solid #5a9995;border-radius:15px;padding:16px;background:#102f40;color:#e0f5ef;overflow:auto;}
+#jl-feedback-dialog::backdrop{background:#03141dbb;}
+#jl-feedback-dialog .jl-feedback-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+#jl-feedback-dialog h2{font-size:1.25rem;margin:5px 0;}
+#jl-feedback-dialog p,#jl-feedback-dialog a{font-size:.8rem;color:#b7dfd7;}
+#jl-feedback-dialog iframe{width:100%;height: min(62vh,650px);min-height:210px;border:0;background:white;border-radius:8px;}
+#jl-feedback-close{color:#e0f5ef;background:#234b5b;border:1px solid #65948f;border-radius:8px;padding:9px;}
+}
+@media print{#overview,#jl-notebook-tools,#jl-feedback-dialog{display:none!important;}}
+@media screen{
+body.jl-ocean #notebook .jl-profile-heading{display:flex;align-items:center;gap:12px;padding:9px 4px;}
+body.jl-ocean #notebook .jl-profile-heading img{width:66px;height:66px;object-fit:contain;border-radius:50%;background:var(--ocean-panel);padding:4px;}
+body.jl-ocean #notebook .jl-profile-label{font-size:.64rem;font-weight:700;letter-spacing:.08em;color:var(--ocean-accent);}
+body.jl-ocean #notebook #jl-profile-rank{margin:2px 0;color:var(--ocean-muted);font-size:.78rem;}
+body.jl-ocean .jl-locked{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px;}
+body.jl-ocean .jl-locked-tile{display:grid;place-items:center;aspect-ratio:1.25;border:1px dashed var(--ocean-line);border-radius:10px;background:var(--ocean-panel);color:var(--ocean-muted);opacity:.65;font-size:1.3rem;}
+body.jl-ocean #jf-notebook-guide{float:none;margin:0;}
+}
+
+body.jl-ocean .jl #notebook .jl-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.jl-private-notes{margin:12px 0}.jl-private-notes summary{cursor:pointer}.jl-actions .jl-small{flex-basis:100%}
+
+
+/* Content Studio: profile layout v1 */
+@media screen {
+body.jl-ocean #notebook .jl-profile-heading > div {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 8px; align-items:center; flex:1; min-width:0;
+}
+body.jl-ocean #notebook .jl-profile-heading > div .jl-profile-label {grid-column:1/-1;}
+body.jl-ocean #notebook .jl-profile-heading #notebook-title {grid-column:1; grid-row:2; margin:0; overflow-wrap:anywhere; word-break:normal;}
+body.jl-ocean #notebook .jl-profile-heading #jl-edit-name {grid-column:2; grid-row:2; margin:0;}
+body.jl-ocean #notebook .jl-profile-heading #jl-profile-rank {grid-column:1/-1; grid-row:3;}
+body.jl-ocean #notebook .jl-profile-heading img {flex:0 0 66px;}
+}

@@ -1,0 +1,11 @@
+@media screen {
+#docLabel[hidden]{display:none!important}
+
+#jf-title{width:100%;box-sizing:border-box;font:inherit;font-weight:650;padding:8px 10px;margin:0 0 10px;border:1px solid #a99bb8;border-radius:8px;background:transparent;color:inherit}
+.studio-actions{position:relative;overflow:visible!important;display:flex;flex-direction:column;gap:7px}#saveStatus42{font-size:12px;text-align:center;color:#51445e;min-height:1.3em}
+#jf-export{position:relative;width:100%}#jf-export>summary{list-style:none;cursor:pointer;text-align:center;background:#725298;color:white;padding:13px;border-radius:8px;font-weight:700}#jf-export>summary::-webkit-details-marker{display:none}#jf-export>summary:after{content:' ▾'}
+.jf-export-list{position:absolute;bottom:calc(100% + 8px);left:0;right:0;z-index:50;max-height:55vh;overflow:auto;background:#fff;color:#332842;border:1px solid #b6a6c7;border-radius:10px;padding:9px;box-shadow:0 8px 30px #0004;display:grid;gap:6px}.jf-export-list button{display:block;width:100%;text-align:left;padding:10px;background:#f1ebf6;color:#332842}.jf-export-list small{display:block;margin-top:4px;font-weight:400;font-size:12px;line-height:1.4}.jf-export-list .note{margin:4px}
+.jf-editor-stats{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;margin-bottom:8px}.jf-editor-stats span{flex:1 1 100%;color:inherit}.jf-editor-stats button{font-size:11px;padding:5px 8px}.jf-render-status{font-size:12px;margin:6px 0}#jf-import .guide-body{display:grid;gap:8px}#jf-import button{text-align:left}body[data-workspace=editor] .jf-writing-first #source{height:clamp(240px,55vh,800px)!important}
+html[data-jf-theme=dark] #jf-title{border-color:#a18ab9;color:#faf2ff}html[data-jf-theme=dark] #saveStatus42{color:#d7c7e9}html[data-jf-theme=dark] .jf-export-list{background:#33283f;color:#f4eaff;border-color:#a18ab9}html[data-jf-theme=dark] .jf-export-list button{background:#493b59;color:#faf2ff}html[data-jf-theme=dark] .jf-export-list .note{color:#e4d6ef}
+#jf-title:focus-visible,#jf-export summary:focus-visible,.jf-export-list button:focus-visible,.jf-editor-stats button:focus-visible,#jf-import button:focus-visible{outline:3px solid #8e65be;outline-offset:2px}html[data-jf-theme=dark] :is(#jf-title,#jf-export summary,.jf-export-list button,.jf-editor-stats button,#jf-import button):focus-visible{outline-color:#d6b6ff}
+}

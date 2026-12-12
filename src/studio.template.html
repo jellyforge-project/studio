@@ -272,8 +272,12 @@ upstream distribution of the Latin Modern fonts.
 <style>@@JF_BLOCK:styles/13-base.css@@</style>
 <script>@@JF_BLOCK:app/visual-toolbar.js@@</script>
 <style>@@JF_BLOCK:styles/14-base.css@@</style><script>@@JF_BLOCK:app/font-ready.js@@</script>
-<style>@@JF_BLOCK:styles/15-base.css@@</style>
-<script>@@JF_BLOCK:app/visual-scope.js@@</script>
+<style>@@JF_BLOCK:styles/15-base.css@@
+@@JF_BLOCK:styles/first-dive.css@@
+@@JF_BLOCK:styles/editor-first.css@@</style>
+<script>@@JF_BLOCK:app/visual-scope.js@@
+@@JF_BLOCK:app/first-dive.js@@
+@@JF_BLOCK:app/learning.js@@</script>
 </html>
 
 <!-- JF HOME LINK -->
@@ -291,3 +295,6 @@ window.addEventListener('DOMContentLoaded', function () {
   header.appendChild(link);
 });
 </script>
+
+<style>@@JF_BLOCK:styles/final-polish.css@@</style>
+<script>@@JF_BLOCK:app/final-polish.js@@</script>

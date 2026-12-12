@@ -1,5 +1,6 @@
 """Lossless extraction and reconstruction of inline Studio source blocks."""
 import argparse
+import json
 import re
 import zipfile
 import os
@@ -34,8 +35,23 @@ def build():
         return path.read_bytes()
     return MARK.sub(replace, template)
 
+def mission_content():
+    data=json.loads((ROOT/"content/missions.json").read_text(encoding="utf-8"))
+    if [m['id'] for m in data] != ['first','markup','math','paper','chaos','offline']:
+        raise ValueError('Keep existing mission IDs and order.')
+    for m in data:
+        ids=[o['id'] for o in m['objectives']]
+        if not ids or len(ids)!=len(set(ids)) or any(type(i) is not int or i<0 for i in ids):
+            raise ValueError('Mission objective IDs must be unique nonnegative integers.')
+        for o in m['objectives']:
+            if o.get('detection',{}).get('rule') not in ['appearance.changed', 'appearance.colorChanged', 'appearance.fontChanged', 'appearance.headerOrFooterChanged', 'appearance.marginsChanged', 'appearance.paperSizeChanged', 'document.new', 'document.titleChanged', 'editor.redo', 'editor.undo', 'import.markdownSucceeded', 'import.projectSucceeded', 'markdown.blockquote', 'markdown.codeBlock', 'markdown.emphasis', 'markdown.h1', 'markdown.h2', 'markdown.horizontalRule', 'markdown.orderedList', 'markdown.strong', 'markdown.table', 'markdown.unorderedList', 'math.display', 'math.fraction', 'math.inline', 'math.integralOrSum', 'math.matrix', 'math.radical', 'math.superAndSubscript', 'offline.active', 'offline.edited', 'offline.exportRequested', 'offline.mathRendered', 'preview.multiplePages', 'print.requested', 'project.exportRequested', 'sample.loaded', 'search.matchFound', 'search.replaced']: raise ValueError('Unknown detection rule')
+            if not all(isinstance(o[k],str) for k in ('task','hint','example')):
+                raise ValueError('Objective text must be strings.')
+    return ("window.JellyLabContent = "+json.dumps(data, ensure_ascii=True)+";\n").encode()
+
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('action',choices=['extract','build','check']); args=parser.parse_args()
+    shared = [('app/first-dive.js','first-dive.js'),('styles/first-dive.css','first-dive.css')]
     if args.action=='extract':
         if SOURCE.exists(): raise SystemExit('src already exists; refusing to overwrite')
         template,blocks=split(TARGET.read_bytes()); SOURCE.mkdir(); (SOURCE/'studio.template.html').write_bytes(template)
@@ -43,6 +59,8 @@ def main():
             path=SOURCE/name; path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(data)
     elif args.action=='build':
         data=build(); TARGET.write_bytes(data)
+        (TARGET.parent/"missions-content.js").write_bytes(mission_content())
+        for source, dest in shared: (TARGET.parent/dest).write_bytes((SOURCE/source).read_bytes())
         archive=ROOT/'docs/JellyForge-offline.zip'
         if archive.exists():
             with zipfile.ZipFile(archive) as old:
@@ -56,6 +74,9 @@ def main():
                     os.unlink(name); raise
             os.replace(name,archive)
     else:
+        if (TARGET.parent/"missions-content.js").read_bytes()!=mission_content(): raise SystemExit("Mission content differs; run build.")
+        for source, dest in shared:
+            if (SOURCE/source).read_bytes()!=(TARGET.parent/dest).read_bytes(): raise SystemExit('Generated tour asset differs; run build.')
         if build()!=TARGET.read_bytes(): raise SystemExit('Generated HTML differs; run build and review changes.')
         print('PASS: standalone HTML matches source exactly')
 if __name__=='__main__': main()

@@ -1,0 +1,462 @@
+[
+  {
+    "id": "first",
+    "title": "First Contact",
+    "subtitle": "01 / DISCOVER",
+    "duration": "5 min",
+    "description": "Make something of your own and explore the possibilities of Studio.",
+    "feedbackPrompt": "",
+    "objectives": [
+      {
+        "id": 5,
+        "task": "Create a new document.",
+        "hint": "Start with a blank canvas.",
+        "example": "Select New document.",
+        "detection": {
+          "rule": "document.new",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 6,
+        "task": "Give your document a name.",
+        "hint": "Look for the document title.",
+        "example": "My ocean notebook",
+        "detection": {
+          "rule": "document.titleChanged",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 7,
+        "task": "Explore a sample document.",
+        "hint": "Samples can show you what Studio can do.",
+        "example": "Load an academic sample.",
+        "detection": {
+          "rule": "sample.loaded",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 8,
+        "task": "Customize your page.",
+        "hint": "Try changing an appearance setting.",
+        "example": "Choose a different font or paper size.",
+        "detection": {
+          "rule": "appearance.changed",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 9,
+        "task": "Save a project backup.",
+        "hint": "Save project creates an editable project file.",
+        "example": "Select Save project.",
+        "detection": {
+          "rule": "project.exportRequested",
+          "mode": "automatic"
+        }
+      }
+    ]
+  },
+  {
+    "id": "markup",
+    "title": "Making Your Mark",
+    "subtitle": "02 / LEARN",
+    "duration": "10–15 min",
+    "description": "Learn Markdown one discovery at a time. Type the syntax into your editor and watch the preview change.",
+    "feedbackPrompt": "",
+    "objectives": [
+      {
+        "id": 0,
+        "task": "Create a main heading.",
+        "hint": "Start a line with one hash and a space.",
+        "example": "# Ocean notes",
+        "detection": {
+          "rule": "markdown.h1",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 1,
+        "task": "Create a subheading.",
+        "hint": "Use two hashes and a space.",
+        "example": "## Discoveries",
+        "detection": {
+          "rule": "markdown.h2",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 2,
+        "task": "Make text bold.",
+        "hint": "Wrap words in two asterisks.",
+        "example": "**Important idea**",
+        "detection": {
+          "rule": "markdown.strong",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 3,
+        "task": "Italicize text.",
+        "hint": "Wrap words in single asterisks.",
+        "example": "*A little emphasis*",
+        "detection": {
+          "rule": "markdown.emphasis",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 4,
+        "task": "Create a bulleted list.",
+        "hint": "Start each item with a hyphen and a space.",
+        "example": "- Jellyfish\n- Sea stars",
+        "detection": {
+          "rule": "markdown.unorderedList",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 5,
+        "task": "Create a numbered list.",
+        "hint": "Start each line with a number, period and space.",
+        "example": "1. Explore\n2. Observe",
+        "detection": {
+          "rule": "markdown.orderedList",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 6,
+        "task": "Create a blockquote.",
+        "hint": "Begin a line with a greater-than sign.",
+        "example": "> Stay curious.",
+        "detection": {
+          "rule": "markdown.blockquote",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 7,
+        "task": "Insert a horizontal divider.",
+        "hint": "Put three hyphens on a line with blank lines around it.",
+        "example": "Before\n\n---\n\nAfter",
+        "detection": {
+          "rule": "markdown.horizontalRule",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 8,
+        "task": "Create a table.",
+        "hint": "Separate columns with pipes and add a separator row.",
+        "example": "| Creature | Habitat |\n| --- | --- |\n| Jellyfish | Ocean |",
+        "detection": {
+          "rule": "markdown.table",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 9,
+        "task": "Create a code block.",
+        "hint": "Surround code with lines of three backticks.",
+        "example": "```python\nprint(\"Hello, ocean!\")\n```",
+        "detection": {
+          "rule": "markdown.codeBlock",
+          "mode": "automatic"
+        }
+      }
+    ]
+  },
+  {
+    "id": "math",
+    "title": "Math Madness",
+    "subtitle": "03 / EXPERIMENT",
+    "duration": "10–15 min",
+    "description": "Explore mathematical typesetting with LaTeX. You do not need to know advanced mathematics.",
+    "feedbackPrompt": "",
+    "objectives": [
+      {
+        "id": 0,
+        "task": "Write an inline equation.",
+        "hint": "Use single dollar signs.",
+        "example": "The value is $x+1$.",
+        "detection": {
+          "rule": "math.inline",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 1,
+        "task": "Display an equation on its own line.",
+        "hint": "Use double dollar signs on separate lines.",
+        "example": "$$\nE=mc^2\n$$",
+        "detection": {
+          "rule": "math.display",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 4,
+        "task": "Write a fraction.",
+        "hint": "Use the fraction command with numerator and denominator.",
+        "example": "$\\frac{1}{2}$",
+        "detection": {
+          "rule": "math.fraction",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 5,
+        "task": "Create a square root.",
+        "hint": "Use the square-root command.",
+        "example": "$\\sqrt{9}$",
+        "detection": {
+          "rule": "math.radical",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 6,
+        "task": "Use superscripts and subscripts.",
+        "hint": "Use ^ for superscripts and _ for subscripts.",
+        "example": "$x_1^2$",
+        "detection": {
+          "rule": "math.superAndSubscript",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 2,
+        "task": "Create a matrix.",
+        "hint": "Try the pmatrix environment.",
+        "example": "$$\n\\begin{pmatrix}1 & 2 \\\\ 3 & 4\\end{pmatrix}\n$$",
+        "detection": {
+          "rule": "math.matrix",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 7,
+        "task": "Write an integral or summation.",
+        "hint": "Try the integral or sum command.",
+        "example": "$\\int_0^1 x\\,dx$",
+        "detection": {
+          "rule": "math.integralOrSum",
+          "mode": "automatic"
+        }
+      }
+    ]
+  },
+  {
+    "id": "paper",
+    "title": "Paper Trail",
+    "subtitle": "04 / DESIGN",
+    "duration": "10 min",
+    "description": "Experiment with page layout and turn your ideas into a polished document.",
+    "feedbackPrompt": "",
+    "objectives": [
+      {
+        "id": 1,
+        "task": "Change your paper size.",
+        "hint": "Find page settings.",
+        "example": "Compare B5 and A4.",
+        "detection": {
+          "rule": "appearance.paperSizeChanged",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 4,
+        "task": "Adjust the margins.",
+        "hint": "Try a different margin value.",
+        "example": "Increase a page margin.",
+        "detection": {
+          "rule": "appearance.marginsChanged",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 5,
+        "task": "Experiment with typography.",
+        "hint": "Choose a different document font.",
+        "example": "Compare two typefaces.",
+        "detection": {
+          "rule": "appearance.fontChanged",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 6,
+        "task": "Experiment with ink-saving appearance.",
+        "hint": "Try the ink saver option in page settings.",
+        "example": "Toggle Ink saver.",
+        "detection": {
+          "rule": "appearance.colorChanged",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 0,
+        "task": "Create a multipage document.",
+        "hint": "Add enough text to fill more than one page.",
+        "example": "Repeat a paragraph until two pages appear.",
+        "detection": {
+          "rule": "preview.multiplePages",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 7,
+        "task": "Customize a header or footer.",
+        "hint": "Try adding text to a page header or footer.",
+        "example": "Ocean field notes",
+        "detection": {
+          "rule": "appearance.headerOrFooterChanged",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 2,
+        "task": "Open Print / Save as PDF.",
+        "hint": "Open the print dialog. Completion of printing cannot be verified.",
+        "example": "Select Print / Save as PDF.",
+        "detection": {
+          "rule": "print.requested",
+          "mode": "automatic"
+        }
+      }
+    ]
+  },
+  {
+    "id": "chaos",
+    "title": "Controlled Chaos",
+    "subtitle": "05 / CHALLENGE",
+    "duration": "10 min",
+    "description": "Use a disposable document to explore editing, importing and recovery tools.",
+    "feedbackPrompt": "",
+    "objectives": [
+      {
+        "id": 4,
+        "task": "Undo a change.",
+        "hint": "Make an edit, then undo it.",
+        "example": "Type a word and undo.",
+        "detection": {
+          "rule": "editor.undo",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 5,
+        "task": "Redo a change.",
+        "hint": "Undo an edit before redoing it.",
+        "example": "Restore the word you just removed.",
+        "detection": {
+          "rule": "editor.redo",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 6,
+        "task": "Find text in your document.",
+        "hint": "Search for a word that exists.",
+        "example": "Find ocean.",
+        "detection": {
+          "rule": "search.matchFound",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 7,
+        "task": "Replace some text.",
+        "hint": "Use Find & replace.",
+        "example": "Replace ocean with sea.",
+        "detection": {
+          "rule": "search.replaced",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 8,
+        "task": "Import a Markdown document.",
+        "hint": "Choose a disposable Markdown file.",
+        "example": "Import notes.md.",
+        "detection": {
+          "rule": "import.markdownSucceeded",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 9,
+        "task": "Export a project backup.",
+        "hint": "Use Save project.",
+        "example": "Save a disposable project.",
+        "detection": {
+          "rule": "project.exportRequested",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 10,
+        "task": "Restore a saved project.",
+        "hint": "Import a previously saved disposable project.",
+        "example": "Open the project you just saved.",
+        "detection": {
+          "rule": "import.projectSucceeded",
+          "mode": "automatic"
+        }
+      }
+    ]
+  },
+  {
+    "id": "offline",
+    "title": "Off the Grid",
+    "subtitle": "06 / INDEPENDENCE",
+    "duration": "10 min",
+    "description": "Keep the JellyLab workspace open, then disconnect from the network and explore Studio offline. A separately opened offline ZIP does not share this notebook’s progress.",
+    "feedbackPrompt": "",
+    "objectives": [
+      {
+        "id": 3,
+        "task": "Disconnect while JellyLab is open.",
+        "hint": "Keep this browser tab open and turn off your network connection when convenient.",
+        "example": "Disconnect Wi-Fi, then return to the existing JellyLab tab.",
+        "detection": {
+          "rule": "offline.active",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 4,
+        "task": "Edit a document while offline.",
+        "hint": "Type something while disconnected.",
+        "example": "# Offline discoveries",
+        "detection": {
+          "rule": "offline.edited",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 5,
+        "task": "Render mathematics while offline.",
+        "hint": "Try an equation without a network connection.",
+        "example": "$x^2+1$",
+        "detection": {
+          "rule": "offline.mathRendered",
+          "mode": "automatic"
+        }
+      },
+      {
+        "id": 6,
+        "task": "Export your work while offline.",
+        "hint": "Try exporting Markdown or a project.",
+        "example": "Select Export Markdown.",
+        "detection": {
+          "rule": "offline.exportRequested",
+          "mode": "automatic"
+        }
+      }
+    ]
+  }
+]
