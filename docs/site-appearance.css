@@ -9,3 +9,32 @@ html[data-jf-theme=dark]{color-scheme:dark}html[data-jf-theme=dark] body{backgro
 .guide-step.reverse .guide-download {grid-column:1;grid-row:1;min-width:0;align-self:center;justify-self:center;text-align:center;padding:12px;}
 .guide-download .button {display:inline-flex;max-width:100%;white-space:normal;}
 @media(max-width:760px){.guide-step.reverse .guide-download{grid-column:auto;grid-row:auto;justify-self:start;text-align:left;}}
+
+/* Public support links: visible without competing with the main Studio action. */
+@media screen {
+  header nav {align-items:center;column-gap:clamp(10px,1.4vw,18px);row-gap:10px;}
+  header nav a.jf-nav-support, .hp-main a.jf-hero-donate {display:inline-flex;align-items:center;justify-content:center;gap:.35em;padding:.45rem .85rem;border:1px solid #754d9a;border-radius:999px;background:#eee2fa;color:#472565;font-weight:700;text-decoration:none;white-space:nowrap;}
+  header nav a.jf-nav-support:hover, .hp-main a.jf-hero-donate:hover {background:#dfc9f4;color:#472565;}
+  html[data-jf-theme=dark] header nav a.jf-nav-support, html[data-jf-theme=dark] .hp-main a.jf-hero-donate {background:#51386e;color:#f5eaff;border-color:#ad8bd2;}
+  html[data-jf-theme=dark] header nav a.jf-nav-support:hover, html[data-jf-theme=dark] .hp-main a.jf-hero-donate:hover {background:#654987;}
+  .hp-main .hero-copy p.jf-hero-support {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .8rem;font-size:.95rem;margin:1rem auto;}
+  @media(max-width:700px){header nav a.jf-nav-support{order:-1;}}
+}
+
+/* Grouped public navigation: native disclosure controls work without JavaScript. */
+@media screen {
+ header .jf-grouped-nav {display:flex;align-items:center;gap:clamp(8px,2vw,22px);flex-wrap:wrap;margin-left:auto;}
+ .jf-nav-group {position:relative;min-width:0;}
+ .jf-nav-group summary {cursor:pointer;list-style:none;display:flex;align-items:center;gap:.4em;padding:.45rem .3rem;font-weight:600;white-space:nowrap;}
+ .jf-nav-group summary::-webkit-details-marker {display:none;}
+ .jf-nav-group summary::after {content:"";width:.4em;height:.4em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-.2em;}
+ .jf-nav-group[open] summary::after {transform:rotate(225deg);margin-top:.2em;}
+ .jf-nav-menu {position:absolute;top:100%;left:0;z-index:100;min-width:11rem;padding:.35rem;background:#faf8fc;border:1px solid #d9cbe7;border-radius:12px;box-shadow:0 8px 24px #34294022;}
+ .jf-nav-menu a {display:block;padding:.55rem .7rem;border-radius:7px;text-decoration:none;white-space:nowrap;}
+ .jf-nav-menu a:hover,.jf-nav-menu a:focus-visible,.jf-nav-menu a[aria-current=page] {background:#eee2fa;color:#472565;}
+ .jf-nav-group summary:focus-visible {outline:2px solid #7956a4;outline-offset:3px;border-radius:4px;}
+ html[data-jf-theme=dark] .jf-nav-menu {background:#2b2338;border-color:#665478;}
+ html[data-jf-theme=dark] .jf-nav-menu a:is(:hover,:focus-visible,[aria-current=page]) {background:#51386e;color:#f5eaff;}
+ @media(max-width:700px){header .jf-grouped-nav {margin-left:0;gap:8px 12px;}header .jf-grouped-nav a.jf-nav-support {order:0;} .jf-nav-menu {min-width:10rem;} }
+ @media(max-width:380px){header .jf-grouped-nav {width:100%;} .jf-nav-menu {white-space:normal;} }
+}
