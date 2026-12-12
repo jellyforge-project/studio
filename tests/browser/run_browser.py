@@ -43,6 +43,10 @@ class BrowserTests(unittest.TestCase):
             self.page.set_content(APP.read_text(encoding='utf-8'))
         else:
             self.page.goto(APP.as_uri())
+        tour = self.page.locator('dialog.jf-tour[open]')
+        expect(tour).to_be_visible()
+        tour.get_by_role('button', name='Skip', exact=True).click()
+        expect(tour).to_have_count(0)
         expect(self.page.locator('#source')).to_be_visible()
 
     def tearDown(self):
@@ -52,6 +56,24 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('#source').fill(text)
         self.page.wait_for_function('(text) => typeof renderedSourceRC !== "undefined" && renderedSourceRC === text', arg=text)
         expect(self.page.locator('#preview .sheet:not(.toc-sheet)').first).to_be_visible()
+
+    def test_first_dive_replay_and_finish(self):
+        guide = self.page.locator('#jf-tour-guide')
+        guide.click()
+        tour = self.page.locator('dialog.jf-tour[open]')
+        expect(tour).to_be_visible()
+        for title in ('Start anywhere', 'Write your document', 'See your work',
+                      'Make it yours', 'Keep and share your work'):
+            expect(tour.get_by_role('heading', name=title, exact=True)).to_be_visible()
+            tour.get_by_role('button', name='Next', exact=True).click()
+        expect(tour.get_by_role('heading', name='Find help anytime')).to_be_visible()
+        tour.get_by_role('button', name='Back', exact=True).click()
+        expect(tour.get_by_role('heading', name='Keep and share your work')).to_be_visible()
+        tour.get_by_role('button', name='Next', exact=True).click()
+        tour.get_by_role('button', name='Finish', exact=True).click()
+        expect(tour).to_have_count(0)
+        expect(guide).to_be_focused()
+        self.fill('# After the tour\n\nReady to write.')
 
     def test_accessibility_landmarks_and_names(self):
         expect(self.page.get_by_role('main')).to_have_count(1)
@@ -119,6 +141,7 @@ class BrowserTests(unittest.TestCase):
         self.fill((ROOT/'tests/06-stem-challenge.md').read_text(encoding='utf-8'))
         expect(self.page.locator('#preview .katex').first).to_be_visible()
         with self.page.expect_download():
+            self.page.locator('#jf-export > summary').click()
             self.page.locator('#exportProject').click()
         self.assertEqual(self.network_attempts, [])
 
@@ -200,9 +223,11 @@ class BrowserTests(unittest.TestCase):
         expect(self.page.locator('#source')).to_have_value(text)
         expect(self.page.locator('#preview')).to_contain_text('A portable document.')
         with self.page.expect_download() as result:
+            self.page.locator('#jf-export > summary').click()
             self.page.locator('#saveMarkdown').click()
         self.assertEqual(result.value.path().read_text(encoding='utf-8'), text)
         with self.page.expect_download() as result:
+            self.page.locator('#jf-export > summary').click()
             self.page.locator('#exportProject').click()
         project = json.loads(result.value.path().read_text(encoding='utf-8'))
         self.assertEqual(project['markdown'], text)
@@ -258,6 +283,7 @@ class BrowserTests(unittest.TestCase):
         self.fill(text)
         self.page.locator('#size').evaluate('(el) => {el.value="12"; el.dispatchEvent(new Event("input", {bubbles:true}));}')
         with self.page.expect_download() as result:
+            self.page.locator('#jf-export > summary').click()
             self.page.locator('#exportProject').click()
         data = result.value.path().read_bytes()
         project = json.loads(data)
