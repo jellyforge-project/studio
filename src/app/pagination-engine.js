@@ -68,25 +68,27 @@ function collectContents(pages,depth){
   const candidates=[];
   pages.forEach((sheet,pageIndex)=>{
     for(const heading of sheet.querySelector('.sheet-body').children){
-      if(!heading.matches('h1,h2'))continue;
+      if(!/^H[1-6]$/.test(heading.tagName))continue;
       const text=heading.textContent.trim();
       if(!text)continue;
       const numbered=sectionFromHeading(text);
-      candidates.push({heading,pageIndex,text,numbered,level:heading.matches('h1')?1:2});
+      candidates.push({heading,pageIndex,text,numbered,level:+heading.tagName[1]});
     }
   });
   const hasNumbered=candidates.some(e=>e.numbered);
   const h1Count=candidates.filter(e=>e.level===1).length;
   const hasH2=candidates.some(e=>e.level===2);
   return candidates.filter(e=>{
-    if(depth==='subsections')return true;
+    if(depth==='subsections')return e.level<=2;
+    if(+depth)return e.level<=+depth;
+    if(h1Count>1)return e.level===1;
     if(hasNumbered)return !!e.numbered;
     return h1Count>1||!hasH2?e.level===1:e.level===2;
   }).map((entry,index)=>{
     const {numbered,text}=entry;
     // Avoid repeating the course name on every line; preserve the exact lesson ID and title.
     const label=numbered?.course?text.slice(numbered.course.length).replace(/^[\s,;:–—-]+/,''):text;
-    return {...entry,label,subsection:depth==='subsections'&&entry.level===2&&!numbered,id:'studio-toc-target-'+(index+1)};
+    return {...entry,label,subsection:entry.level>1&&depth!=='lessons',id:'studio-toc-target-'+(index+1)};
   });
 }
 function insertContents(preview,pages){
@@ -101,7 +103,7 @@ function insertContents(preview,pages){
     const title=document.createElement('h1');title.textContent=tocPages.length?'Table of Contents (continued)':'Table of Contents';
     if(!tocPages.length)title.id='studio-toc-home';
     const caption=document.createElement('p');caption.className='toc-caption';caption.textContent=tocPages.length?'CONTENTS · CONTINUED':'CONTENTS  ·  PAGE';
-    tocBody.append(title,caption);
+    window.writer?.toc(title,caption,tocPages.length);tocBody.append(title,caption);
     const footer=firstPage.querySelector('.sheet-footer').cloneNode(true);
     footer.querySelector('.footer-section').textContent='Contents';
     footer.querySelector('.footer-section').title='Table of Contents';
@@ -114,14 +116,14 @@ function insertContents(preview,pages){
     row.setAttribute('href','#'+entry.id);
     const text=document.createElement('span');text.className='toc-title';text.textContent=entry.label;
     const number=document.createElement('span');number.className='toc-number';number.textContent='0000';
-    row.append(text,number);tocBody.append(row);
+    window.writer?.entry(row,text,number,entry);row.append(text,number);tocBody.append(row);
     if(rows&&tocBody.scrollHeight>tocBody.clientHeight){row.remove();openContentsPage();tocBody.append(row);}
     rows++;
     entry.number=number;entry.link=row;
   }
   // Offset by actual contents sheets, even when contents spans multiple pages.
   for(const entry of entries){
-    const target=entry.pageIndex+tocPages.length+1;
+    const target=entry.pageIndex+tocPages.length+1+(window.writer?.countCover()||0);
     entry.number.textContent=String(target);
     entry.link.setAttribute('aria-label',entry.label+', page '+target);
   }
@@ -144,6 +146,7 @@ function paginate(){
   preview.classList.toggle('compact44',$('compact44').checked);
   preview.style.setProperty('--base-gap44',getComputedStyle(document.documentElement).getPropertyValue('--gap').trim()||'4pt');
   const template=document.createElement('template');template.innerHTML=renderedHTML;
+  window.writer?.prepare(template.content);
   const queue=Array.from(template.content.children), pages=[];preview.replaceChildren();
   // Read the section from the document title, not equations or body text.
   const heading=template.content.querySelector('h1,h2');
@@ -291,10 +294,10 @@ function paginate(){
     if(page.classList.contains('overflow-page')&&body.children.length)newPage();
     // Reserve room for the first element after a heading (or stacked headings).
     if($('sectionBreak44').checked&&node.matches('h1')&&body.children.length){page.dataset.break44='section';newPage();}
-    if(node.matches('h1,h2,h3,h4,h5,h6')&&body.children.length){
+    if((node.matches('h1,h2,h3,h4,h5,h6')||node.matches('p:has(>strong:only-child)')&&node.textContent.trim()===node.firstElementChild.textContent.trim())&&body.children.length){
       const trial=document.createElement('div');trial.style.display='flow-root';
       trial.append(node.cloneNode(true));
-      let j=i+1;while(j<queue.length&&queue[j].matches('h1,h2,h3,h4,h5,h6'))trial.append(queue[j++].cloneNode(true));
+      let j=i+1;while(j<queue.length&&queue[j].matches('h1,h2,h3,h4,h5,h6,.manual-space'))trial.append(queue[j++].cloneNode(true));
       if(j<queue.length&&!queue[j].classList.contains('manual-break')){
         const next=queue[j];
         // Only reserve a complete short block if it can fit with the heading on a fresh page.
@@ -317,11 +320,12 @@ function paginate(){
   if(pages.length>1&&!body.children.length){page.remove();pages.pop();}
   updateRunningFooters(pages,leftFooter);
   insertContents(preview,pages);
+  const cover=pages.length&&window.writer?.cover(preview);if(cover&&window.writer.countCover())pages.unshift(cover);
   if(centerMode==='page'||centerMode==='total')pages.forEach((p,i)=>p.querySelector('.footer-page').textContent=centerMode==='total'?(i+1)+' / '+pages.length:String(i+1));
-  decoratePages41(pages);
+  decoratePages41(pages);if(cover&&!window.writer.countCover())pages.unshift(cover);
   // Final geometry check at unscaled size. Never clip or discard source content.
   for(const sheet of pages){const b=sheet.querySelector('.sheet-body');if(!b||sheet.classList.contains('overflow-page'))continue;if(b.scrollHeight>b.clientHeight+1||b.lastElementChild?.getBoundingClientRect().bottom>b.getBoundingClientRect().bottom+0.25){sheet.classList.add('overflow-page');oversize=true;}}
-  applyZoom41();
+  applyZoom41();window.writer?.finish();
   if(typeof queueDiagnostics44==='function')queueDiagnostics44();
   const label=pages.length===1?'1 page':pages.length+' pages';
   count.textContent='PRINT PREVIEW · '+label+(oversize?' · Long block may continue onto an additional printed page.':' · page breaks shown');

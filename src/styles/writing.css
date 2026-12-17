@@ -1,0 +1,77 @@
+@media screen{
+.jf-grip{position:absolute!important;right:0;top:0;height:100%;width:7px!important;cursor:col-resize;background:transparent!important;padding:0;border:0;touch-action:none}
+.jf-grip:hover,.jf-grip:focus{background:#977cb766!important}
+body:not([data-workspace=split]) .jf-grip{display:none}
+.studio-scroll{overscroll-behavior:contain;overflow-anchor:none;scrollbar-gutter:stable}
+.studio-scroll #editorSectionRC #source{height:clamp(300px,47vh,680px);min-height:150px!important;max-height:none!important;resize:vertical;overscroll-behavior:auto}
+body[data-workspace=editor] #editorSectionRC #source{height:62vh}
+#editorSectionRC #toolbar,#editorSectionRC .layout-tools{display:none!important}
+.jf-actions,.jf-float{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.jf-actions{margin:0 0 8px}
+.jf-actions :is(button,select),.jf-float :is(button,input){width:auto!important;min-width:0;flex:0 0 auto;padding:6px 9px;border-radius:7px;font-size:13px}
+.jf-actions select{flex:1;max-width:160px}
+.jf-float{background:#fff;color:#463858;position:fixed;z-index:5000;box-shadow:0 5px 24px #32105028;border:1px solid #ddd4eb;border-radius:12px;padding:5px;max-width:96vw;font:13px system-ui}
+.jf-float button{background:#f7f4fa;color:#47335c;border:0}
+.jf-float button:hover,.jf-actions button:hover{background:#e6d9f4}
+.jf-float input[type=color]{width:36px!important;height:30px;padding:2px}
+.jf-float[hidden]{display:none}
+.jf-fields label{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;font-size:13px}
+.jf-fields label :is(input,select){max-width:55%;margin:0}
+.jf-fields input[type=color]{padding:1px;width:50px;height:28px}
+.jf-fields input[type=number]{width:70px}
+.jf-run{cursor:text!important}
+.jf-run:focus{outline:2px solid #916bbc66;outline-offset:2px}
+#preview th,#preview .studio-image{cursor:pointer}
+.outline-rowRC{cursor:grab}
+.outline-rowRC[data-drop=before]{box-shadow:inset 0 2px #8051aa}
+.outline-rowRC[data-drop=after]{box-shadow:inset 0 -2px #8051aa}
+@media(max-width:850px){.jf-grip{display:none}}
+}
+@media print{.jf-float,.jf-grip{display:none!important}}
+#preview .sheet :is(.sheet-footer,.sheet-header),#preview .sheet :is(.sheet-footer,.sheet-header)>span{line-height:1.45!important;height:auto!important;padding-block:1pt}
+#preview .sheet-footer{grid-template-columns: minmax(0,1fr) auto minmax(0,1fr)}
+#preview li:has(>input[type=checkbox]:first-child),#preview li:has(>p:first-child>input[type=checkbox]:first-child){list-style:none;padding-left:1.45em;text-indent:-1.45em}
+#preview li input[type=checkbox]{margin:0 .35em 0 0;vertical-align:middle;width:1em;height:1em}
+#preview .jf-cover :is(.sheet-footer,.sheet-header,.toc-return){display:none!important}
+#preview .jf-cover .sheet-body{display:flex;flex-direction:column;justify-content:center;gap:15pt;overflow-wrap:anywhere}
+#preview .jf-cover.center .sheet-body{text-align:center}
+#preview .jf-cover.minimal .sheet-body{justify-content:flex-start;padding-top:12%}
+#preview .jf-cover .sheet-body h1{font:700 32pt/1.13 var(--head);border:0;color:var(--accent)!important;letter-spacing:-.025em}
+#preview .jf-cover.editorial h1:before{content:'';display:block;width:55pt;height:4pt;background:var(--accent);margin-bottom:24pt}
+#preview .jf-cover .sheet-body h2{font:400 18pt/1.35 var(--head);border:0}
+#preview .jf-cover .sheet-body small{font:600 10pt/1.4 var(--head);letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+#preview .paper :is(td,th){padding:var(--jfPad);overflow-wrap:anywhere}
+#preview .paper table{font-size:var(--jfSize)}
+#preview.jf-custom .sheet:not(.jf-cover) .sheet-body{color:var(--jfBody)}
+#preview.jf-custom .sheet-body a:not(.toc-entry){color:var(--jfLink)}
+#preview.jf-custom .callout-title{color:var(--jfCall)}
+#preview.jf-custom .paper th{background:var(--jfHead);color:var(--jfBody)}
+#preview.jf-custom .paper :is(td,th){border-color:var(--jfBorder)}
+#preview.jf-custom .paper tbody tr:nth-child(even) td{background:var(--jfStripe)}
+#preview.jf-custom .sheet:not(.jf-cover) h1{color:var(--jfH1)}
+#preview.jf-custom .sheet:not(.jf-cover) h2{color:var(--jfH2)}
+#preview.jf-custom .sheet:not(.jf-cover) h3{color:var(--jfH3)}
+#preview.jf-custom .sheet:not(.jf-cover) h4{color:var(--jfH4)}
+#preview.jf-custom .sheet:not(.jf-cover) h5{color:var(--jfH5)}
+#preview.jf-custom .sheet:not(.jf-cover) h6{color:var(--jfH6)}
+#preview .sheet-header:has(>span:first-child:empty):has(>span:nth-child(3):empty){grid-template-columns:1fr minmax(0,3fr) 1fr}
+#preview .sheet-header.with-return:has(>span:first-child:empty):has(>span:nth-child(3):empty){grid-template-columns:1fr minmax(0,3fr) 0 auto}
+#preview .sheet-header.with-return span:nth-child(3){text-align:right}
+#preview .jf-cover .sheet-body h1{max-width:14em;text-wrap:balance}
+@media screen{#preview th[data-resize]{cursor:col-resize!important;box-shadow:inset -3px 0 #956cbc}}
+@media screen{
+#editorSectionRC .jf-actions {position:relative}
+.studio-scroll #dropzone small{display:none}
+.studio-scroll > #dropzone,.studio-scroll > .local42{margin:6px 0!important}
+.studio-scroll #editorSectionRC .jf-editor-stats button{padding:4px 6px}
+#preview .sheet-body .jf-run:empty:before{content:"\200b"}
+#preview .sheet-body :is(h1,h2,h3,h4,h5,h6):has(.jf-run){cursor:text}
+.jf-float input[type=range]{max-width:120px}
+}
+#preview .sheet-header:has(>span:nth-child(2):empty):has(>span:nth-child(3):empty){grid-template-columns:minmax(0,1fr) 0 0}
+#preview .sheet-header.with-return:has(>span:nth-child(2):empty):has(>span:nth-child(3):empty){grid-template-columns:minmax(0,1fr) 0 0 auto}
+#preview .jf-cover.center .sheet-body h1{align-self:center;margin-inline:auto;width:100%;text-align:center}
+@media screen{
+ .jf-float .jf-close{border-radius:50%;width:26px!important;height:26px;line-height:1;padding:0;margin-left:3px;color:#57416c;background:#efe9f5;font-size:19px}
+ .jf-float .jf-close:hover{background:#ddcee9}
+}

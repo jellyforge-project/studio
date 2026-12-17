@@ -33,7 +33,7 @@ blockquote(token){
   const src=record?record.data:raw;
   if(!validImage46(src))return '<span class="matherror">[Image blocked: use a local image file.]</span>';
   const side=(align==='left'||align==='right')?' data-side="'+align+'"':'';
-  return '<span class="studio-image" style="width:'+size+'"'+side+' data-width="'+size+'"><img src="'+esc(src)+'" alt="'+esc(alt)+'" decoding="async">'+(caption?'<span class="studio-image-caption">'+esc(caption)+'</span>':'')+'</span>';
+  return '<span class="studio-image" data-record="'+(id||'')+'" style="width:'+size+'"'+side+' data-width="'+size+'"><img src="'+esc(src)+'" alt="'+esc(alt)+'" decoding="async">'+(caption?'<span class="studio-image-caption">'+esc(caption)+'</span>':'')+'</span>';
 },link(token){const href=String(token.href||''),label=this.parser.parseInline(token.tokens);return /^https?:\/\/[^\s<>]+$/i.test(href)?'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':'<span>'+label+'</span>'}},extensions:[
 {name:'manualLayout',level:'block',start(src){let m=/\{\{(?:space|pagebreak)\}\}/.exec(src);return m?.index},tokenizer(src){let m=/^ {0,3}\{\{(space|pagebreak)\}\}[ \t]*(?:\n|$)/.exec(src);if(m)return {type:'manualLayout',raw:m[0],kind:m[1]}},renderer(t){return t.kind==='space'?'<div class="manual-space" aria-hidden="true"></div>\n':'<div class="manual-break" aria-hidden="true"></div>\n'}},
 {name:'blockMath',level:'block',start(src){let i=src.indexOf('$$');return i<0?undefined:i},tokenizer(src){const m=/^ {0,3}\$\$\s*\n?([\s\S]+?)\$\$[ \t]*(?:\n|$)/.exec(src);if(m)return {type:'blockMath',raw:m[0],tex:m[1]}},renderer(t){return '<div class="mathblock">'+math(t.tex,true)+'</div>\n'}},

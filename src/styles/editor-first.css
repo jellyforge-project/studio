@@ -1,4 +1,4 @@
-@media screen{.jf-writing-first{margin-top:6px!important}.jf-writing-first #source{min-height:clamp(170px,36vh,420px)!important;height:clamp(170px,36vh,420px)!important;resize:vertical}.studio-scroll #dropzone{min-height:0!important;padding:8px!important}.studio-scroll #dropzone .drop-icon{display:none}.studio-scroll #dropzone span:not(.drop-icon){display:none}.studio-scroll #dropzone small{font-size:11px}html[data-jf-theme=dark] aside .jf-writing-first #source{background:#493b59!important;color:#f0e5ff!important;border:1px solid #8b76a5!important;scrollbar-color:#a48bc2 #34283f}html[data-jf-theme=dark] aside .jf-writing-first #source::placeholder{color:#d0c2e0!important}html[data-jf-theme=dark] aside .jf-writing-first #source:focus{outline:2px solid #c7a9ee;outline-offset:1px}}
+@media screen{.jf-writing-first{margin-top:6px!important}.jf-writing-first #source{min-height:clamp(170px,36vh,420px);height:clamp(170px,36vh,420px);resize:vertical}.studio-scroll #dropzone{min-height:0!important;padding:8px!important}.studio-scroll #dropzone .drop-icon{display:none}.studio-scroll #dropzone span:not(.drop-icon){display:none}.studio-scroll #dropzone small{font-size:11px}html[data-jf-theme=dark] aside .jf-writing-first #source{background:#493b59!important;color:#f0e5ff!important;border:1px solid #8b76a5!important;scrollbar-color:#a48bc2 #34283f}html[data-jf-theme=dark] aside .jf-writing-first #source::placeholder{color:#d0c2e0!important}html[data-jf-theme=dark] aside .jf-writing-first #source:focus{outline:2px solid #c7a9ee;outline-offset:1px}}
 
 @media screen {
  .studio-scroll {padding:16px!important;}
@@ -11,7 +11,7 @@
  .jf-writing-first > summary:focus-visible {outline:2px solid #9273b3;outline-offset:3px;border-radius:4px;}
  .jf-writing-first .editorFormatRC {margin-left:6px;font-size:11px;opacity:.9;}
  .jf-writing-first > .section-body {padding:0!important;}
- .jf-writing-first #source {display:block;box-sizing:border-box;width:100%;height:clamp(150px,32vh,340px)!important;min-height:150px!important;margin:0 0 10px!important;padding:12px!important;border-radius:8px;}
+ .jf-writing-first #source {display:block;box-sizing:border-box;width:100%;height:clamp(150px,32vh,340px);min-height:150px!important;margin:0 0 10px!important;padding:12px!important;border-radius:8px;}
  .jf-writing-first .toolbar {gap:6px!important;margin:4px 0 10px!important;}
  .studio-scroll > .local42 {margin:12px 0!important;}
  .studio-scroll > #dropzone {margin:12px 0!important;}
