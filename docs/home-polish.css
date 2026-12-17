@@ -69,16 +69,7 @@
 }
 
 .jf-guide-polish .guide-step{padding-block:clamp(1rem,3vw,2rem);margin-block:1rem;gap:clamp(1rem,3vw,2rem)}
-footer.hp-footer{max-width:none;width:100%;background:#352647;color:#e9dcf6;text-align:left}
+footer.hp-footer{background:#352647;color:#e9dcf6;text-align:left}
 footer.hp-footer a{color:#e9dcf6}
 
 .jl + footer.hp-footer{margin:0;padding:2.5rem max(1.4rem,calc((100% - 1200px)/2));text-align:left}
-
-/* Full-width website footer */
-footer {
-    width: 100% !important;
-    max-width: none !important;
-    box-sizing: border-box;
-    margin-left: 0;
-    margin-right: 0;
-}

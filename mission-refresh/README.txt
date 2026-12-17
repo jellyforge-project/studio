@@ -1,0 +1,2 @@
+Run from repository root: .venv\Scripts\python.exe mission-refresh\install.py
+Backups outside repository. Existing mission objective indices preserved. Previous detected flags can complete matching objectives on first load, without replaying celebrations. Manual checks remain available; not all objectives can be detected reliably. Rewards are hidden in UI until earned, not secret from source inspection. Website appearance shares Studio local storage on the same origin. Tally embeds retain external styling. Preview before committing.

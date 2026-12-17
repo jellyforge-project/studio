@@ -1,0 +1,62 @@
+{
+  "docs/contact.html": {
+    "before": "2692f4207a310d3f6c43a58d23b0eef3cf784f759c523c622e6cd90a4a5d94ea",
+    "after": "ba80ed360e2be4ab1d486010f351a3683b56f769b890397652b6e4388112890c"
+  },
+  "docs/guide.html": {
+    "before": "00ef880441b43c55aa08d0ffb1dfe16f4b8b2ccd97070a7547a1667bb37ec8bc",
+    "after": "a87a5e6bae20a65cd469428027ade92bfdbc946e48d5ce0bc5568aba0b12db4e"
+  },
+  "docs/home-polish.css": {
+    "before": "98ef5a3c87b8a27d8111f669f36c73420c4cec49bedf1e5aa3a69ee5ad7258bf",
+    "after": "84603e43f566c9dd040be6192be67dae33eadc899d4adc243e83ee83806d9cf8"
+  },
+  "docs/jellylab-notebook.html": {
+    "before": "04091f1e6435ae58f88eb5a2c3d7f6378dec2942a35e64b497e3e6c17d34aead",
+    "after": "3dad923109c6c99110561ef11e516f809aae1d9e6bdbc01fb9dd9ad9e0292c75"
+  },
+  "docs/jellylab.css": {
+    "before": "be8205a7b0c30adcec71bf0957de4e18ea4a0e27cdda3fcc0664efb1122975f4",
+    "after": "adf0f44c47a96f4411ea622d0eac7a0fb1b906af32c454b15cba6cacecacb32f"
+  },
+  "docs/jellylab.html": {
+    "before": "f5065d791b7c6943ed6d5a9081bf96bcf81eba51a2425048dd418f7b7b990b68",
+    "after": "9eba909f0d8a142d9999c529898c2728b76c873967e8f97dbbd6b05f71ca3190"
+  },
+  "docs/jellylab.js": {
+    "before": "37352f4e1b3d2eaab9b895d75ec2eb277c9050089bf0681d1538dfc075a02c67",
+    "after": "26cd43db693f3d8de14aed6ef1a79079736683362c524070ad9b42d61dd3020d"
+  },
+  "docs/licenses.html": {
+    "before": "761927186a201dbb60a3ec3cb288e3039b033593ee9079d3170efac0cab6a1a3",
+    "after": "3b30b1b18880772e53e7e367aa4e7ddb1cc023eba18d04b1b5bd776f91cc5e83"
+  },
+  "docs/privacy.html": {
+    "before": "5b5779de3d1a6e642f3af664f143014ffd1d04e2011973abb2abf0b213b2cf21",
+    "after": "d88c1f65e45d77d3e5afb57c9499cbb162dedc5531c8a21a94088e9a4818b307"
+  },
+  "docs/release-notes.html": {
+    "before": "5a78cf15290b0ec3cc2d8229929b4ec1b49b14c9a8001f435d033435a1479470",
+    "after": "b3d74fddc198daa7e5100d4a6b9826995f5805bd91b936f39b8de0ac52df0e6d"
+  },
+  "docs/studio-lab.css": {
+    "before": "6f6146297f23567dddedc0d5834db13f5079c920fc75f08b205f95a43c18fe48",
+    "after": "7bf8886090b57313603a2cf08aaf3b9d6246bb4bb2ba14d912450eac59ceabc3"
+  },
+  "docs/studio-lab.js": {
+    "before": "7022c26c1cb26a3a6c8b18474b469d39a15cf24bbc67fdacbab3041ffe95dcbf",
+    "after": "e75927731dc7ce8cd2b0020a05bf28619b999f201e0f6736c1b62da7413457c9"
+  },
+  "src/app/importers.js": {
+    "before": "da484ba6262ec655a9ef9399c56c10c61e07fc40040b663188319d2fd5626bf0",
+    "after": "caebaf23c8a5829d901e169181c8354fc9889f2718a0fd63a1f47ea75ca3a5c9"
+  },
+  "src/app/welcome.js": {
+    "before": "a3d0dfac785abed4fb741f40ede22a7ba73f42db86362a9a028e00946e4d8430",
+    "after": "1e22919a3045a20694144497872a035edb2a5a5b2b98e06eb25c201171c43830"
+  },
+  "src/styles/15-base.css": {
+    "before": "7ee0bbdc67f4228a9f647727f57033ec78d64e279288961ff4ae35c0c99c503e",
+    "after": "d34cd5d263c1c426805b2e4aaee271d995ece660e3d57234c53cceeb24566f00"
+  }
+}

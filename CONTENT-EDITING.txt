@@ -1,0 +1,30 @@
+JellyForge — Floating Feedback & Mission Content
+
+Back up your current repository files, then extract this update into the repository root.
+Run: python scripts/studio_build.py build
+Run: python scripts/studio_build.py check
+
+Edit content/missions.json with a plain-text editor (VS Code recommended).
+Each mission has title, subtitle, duration, description, feedbackPrompt and objectives.
+Each objective has a stable numeric id, task, hint and example. Keep IDs unchanged;
+for new objectives use a new unused ID, and do not reuse removed IDs. Mission IDs
+and order must remain fixed. JSON requires double quotes, and newline escapes \n.
+After editing, rebuild and refresh your browser. The generated docs/missions-content.js
+is not the source of truth. Existing reward and guide text remain in JavaScript.
+
+Feedback uses the existing Tally form. In Tally settings disable the post-submission
+redirect and use a thank-you screen. If retaining a redirect, the project site path
+is https://jellyforge-project.github.io/studio/ rather than the organization root.
+Adjust the form's design (font size, spacing, heading sizes) in Tally; the embedded
+form is cross-origin and cannot be restyled directly by Studio. The floating window
+can be dragged, resized, minimized, and closed explicitly. Moving or minimizing
+keeps the iframe mounted. No document or notes are attached automatically.
+
+Private mission notes are retained in a collapsed section and are not submitted.
+The bottom mission feedback button opens the shared form. Detected milestones list
+and counts are removed from the visible notebook, but the checkbox and detector remain.
+First Contact retains original objective IDs 2, 3, 4 to preserve relevant progress.
+
+Verification: JS syntax and source build check passed; isolated Chromium Notebook
+interaction test passed. Full hosted/localhost integration, real Tally submission,
+and existing offline ZIP rebuild must be verified locally. No publication performed.
